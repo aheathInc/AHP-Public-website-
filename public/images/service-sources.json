@@ -1,0 +1,30 @@
+{
+  "medicines.jpg": {
+    "source": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae",
+    "usage": "Illustrative medicine packaging; not a treatment recommendation"
+  },
+  "laboratory.jpg": {
+    "source": "https://images.unsplash.com/photo-1579154204601-01588f351e67",
+    "usage": "Illustrative laboratory; not an A-Health facility"
+  },
+  "care-doctor.jpeg": {
+    "source": "https://www.pexels.com/photo/12793736/",
+    "credit": "Valdans Media",
+    "usage": "Illustrative stock photography; not an A-Health staff profile"
+  },
+  "care-lab.jpeg": {
+    "source": "https://www.pexels.com/photo/3825435/",
+    "credit": "RF._.studio",
+    "usage": "Illustrative stock photography; not an A-Health staff profile"
+  },
+  "care-digital.jpeg": {
+    "source": "https://www.pexels.com/photo/4989174/",
+    "credit": "Tima Miroshnichenko",
+    "usage": "Illustrative stock photography; not an A-Health staff profile"
+  },
+  "provider-portrait.jpeg": {
+    "source": "https://www.pexels.com/photo/a-physician-relaxing-on-a-chair-5452227/",
+    "credit": "Tima Miroshnichenko",
+    "usage": "Illustrative stock portrait; not an A-Health staff profile"
+  }
+}

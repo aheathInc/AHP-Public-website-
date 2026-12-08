@@ -1,0 +1,47 @@
+{
+  "https://afroneohealth.com/": {
+    "status": 307,
+    "location": "/login",
+    "type": null
+  },
+  "https://afroneohealth.com/login": {
+    "status": 200,
+    "location": null,
+    "type": "text/html; charset=utf-8"
+  },
+  "https://afroneohealth.com/admin/dashboard": {
+    "status": 307,
+    "location": "/login",
+    "type": null
+  },
+  "https://afroneohealth.com/bff/users/me": {
+    "status": 401,
+    "location": null,
+    "type": "application/json"
+  },
+  "https://afroneohealth.com/api/auth/session": {
+    "status": 200,
+    "location": null,
+    "type": "application/json"
+  },
+  "https://www.afroneohealth.com/": {
+    "status": 200,
+    "location": null,
+    "type": "text/html; charset=utf-8"
+  },
+  "https://www.afroneohealth.com/sitemap.xml": {
+    "status": 200,
+    "location": null,
+    "type": "text/xml; charset=utf-8"
+  },
+  "https://www.afroneohealth.com/robots.txt": {
+    "status": 200,
+    "location": null,
+    "type": "text/plain; charset=utf-8"
+  },
+  "https://api.afroneohealth.com/users/me": {
+    "status": 401,
+    "location": null,
+    "type": "application/json; charset=utf-8"
+  }
+}

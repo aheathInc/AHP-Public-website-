@@ -1,0 +1,65 @@
+{
+  "/": {
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "location": null,
+    "setsCookie": false,
+    "bytes": 46071
+  },
+  "/login": {
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "location": null,
+    "setsCookie": false,
+    "bytes": 14651
+  },
+  "/admin/dashboard": {
+    "status": 307,
+    "type": null,
+    "location": "/login",
+    "setsCookie": false,
+    "bytes": 6
+  },
+  "/bff/users/me": {
+    "status": 401,
+    "type": "application/json",
+    "location": null,
+    "setsCookie": false,
+    "bytes": 96
+  },
+  "/api/auth/session": {
+    "status": 200,
+    "type": "application/json",
+    "location": null,
+    "setsCookie": true,
+    "bytes": 2
+  },
+  "/robots.txt": {
+    "status": 200,
+    "type": "text/plain; charset=utf-8",
+    "location": null,
+    "setsCookie": false,
+    "bytes": 70
+  },
+  "/sitemap.xml": {
+    "status": 200,
+    "type": "text/xml; charset=utf-8",
+    "location": null,
+    "setsCookie": false,
+    "bytes": 157
+  },
+  "/public-site/brand/favicon-32.png": {
+    "status": 200,
+    "type": "image/png",
+    "location": null,
+    "setsCookie": false,
+    "bytes": 1401
+  },
+  "/public-site/images/lucas-mashibe.jpeg": {
+    "status": 200,
+    "type": "image/jpeg",
+    "location": null,
+    "setsCookie": false,
+    "bytes": 228718
+  }
+}

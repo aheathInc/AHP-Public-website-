@@ -1,0 +1,28 @@
+{
+  "name": "@a-health/public-web",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "ng serve --host 0.0.0.0 --port 4200",
+    "build": "node scripts/metadata.mjs && ng build && node scripts/prerender.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@angular/core": "21.2.26",
+    "@angular/common": "21.2.26",
+    "@angular/compiler": "21.2.26",
+    "@angular/platform-browser": "21.2.26",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.8.1"
+  },
+  "devDependencies": {
+    "@angular/build": "^21.2.0",
+    "@angular/cli": "^21.2.0",
+    "typescript": "~5.9.3",
+    "@playwright/test": "1.63.0"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "care.webp": {"derivedFrom":"public/images/care.jpg","source":"https://images.unsplash.com/photo-1576091160399-112ba8d25d1d","transform":"ImageMagick resize max width 1000, WebP quality 82","usage":"Illustrative stock photograph, not affiliated clinician or facility"},
+  "favicon-32.png": {"derivedFrom":"public/brand/app-icon-48.png","transform":"Resize to 32x32"},
+  "favicon.ico": {"derivedFrom":"public/brand/app-icon-48.png","transform":"ICO 48, 32, 16px"},
+  "social-preview.png": {"derivedFrom":"public/brand/app-icon-512.png and existing Open Sans Bold","transform":"Deterministic 1200x630 navy composition with existing brand icon and company/product names","approval":"Owner approval pending"},
+  "OpenSans-ExtraBold.woff2": {"source":"https://github.com/google/fonts/blob/main/ofl/opensans/OpenSans%5Bwdth,wght%5D.ttf","transform":"fontTools instance weight800 width100; subset Latin U+0020–017F and punctuation U+2000–206F; woff2","license":"public/fonts/open-sans/OFL-ExtraBold.txt"}
+}

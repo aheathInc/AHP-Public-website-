@@ -1,0 +1,134 @@
+[
+  {
+    "file": "images/lucas-mashibe.jpeg",
+    "bytes": 228718
+  },
+  {
+    "file": "images/provider-portrait.jpeg",
+    "bytes": 120456
+  },
+  {
+    "file": "images/care.jpg",
+    "bytes": 108328
+  },
+  {
+    "file": "images/medicines.jpg",
+    "bytes": 103026
+  },
+  {
+    "file": "images/care-lab.jpeg",
+    "bytes": 101336
+  },
+  {
+    "file": "images/laboratory.jpg",
+    "bytes": 101132
+  },
+  {
+    "file": "images/consultation.jpg",
+    "bytes": 100743
+  },
+  {
+    "file": "images/doctor.jpg",
+    "bytes": 96283
+  },
+  {
+    "file": "fonts/open-sans/OpenSans-Semibold.woff2",
+    "bytes": 61564
+  },
+  {
+    "file": "fonts/open-sans/OpenSans-Bold.woff2",
+    "bytes": 61532
+  },
+  {
+    "file": "fonts/open-sans/OpenSans-Regular.woff2",
+    "bytes": 60076
+  },
+  {
+    "file": "images/care-doctor.jpeg",
+    "bytes": 55517
+  },
+  {
+    "file": "images/care-digital.jpeg",
+    "bytes": 48911
+  },
+  {
+    "file": "images/care.webp",
+    "bytes": 34054
+  },
+  {
+    "file": "brand/social-preview.png",
+    "bytes": 20445
+  },
+  {
+    "file": "brand/app-icon-512.png",
+    "bytes": 19092
+  },
+  {
+    "file": "fonts/open-sans/OpenSans-ExtraBold.woff2",
+    "bytes": 18920
+  },
+  {
+    "file": "brand/favicon.ico",
+    "bytes": 15086
+  },
+  {
+    "file": "fonts/open-sans/LICENSE_Apache_2.0.txt",
+    "bytes": 11358
+  },
+  {
+    "file": "brand/app-icon-192.png",
+    "bytes": 6482
+  },
+  {
+    "file": "brand/app-icon-180.png",
+    "bytes": 6143
+  },
+  {
+    "file": "fonts/open-sans/OFL-ExtraBold.txt",
+    "bytes": 4389
+  },
+  {
+    "file": "brand/horizontal_full_colour.svg",
+    "bytes": 2996
+  },
+  {
+    "file": "brand/horizontal_white.svg",
+    "bytes": 2990
+  },
+  {
+    "file": "brand/app-icon-48.png",
+    "bytes": 1728
+  },
+  {
+    "file": "brand/symbol_full_colour.svg",
+    "bytes": 1536
+  },
+  {
+    "file": "brand/symbol_white.svg",
+    "bytes": 1530
+  },
+  {
+    "file": "brand/favicon-32.png",
+    "bytes": 1401
+  },
+  {
+    "file": "images/service-sources.json",
+    "bytes": 1168
+  },
+  {
+    "file": "fonts/open-sans/Open_Sans_Copyright.txt",
+    "bytes": 1031
+  },
+  {
+    "file": "images/sources.json",
+    "bytes": 358
+  },
+  {
+    "file": "sitemap.xml",
+    "bytes": 157
+  },
+  {
+    "file": "robots.txt",
+    "bytes": 70
+  }
+]

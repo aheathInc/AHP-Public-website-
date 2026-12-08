@@ -1,0 +1,29 @@
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 64px;
+  background: var(--navy-deep);
+  color: white;
+  border-radius: 7px;
+  padding: 56px;
+}
+.contact .eyebrow {
+  color: var(--teal-bright);
+}
+.contact h2 {
+  font-size: clamp(30px, 3vw, 38px);
+  margin-bottom: 0;
+}
+.contact .placeholder {
+  color: var(--on-dark);
+  font-size: 17px;
+  margin: 0;
+}
+@media (max-width: 899px) {
+  .contact {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 32px;
+  }
+}

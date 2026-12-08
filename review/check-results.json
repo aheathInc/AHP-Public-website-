@@ -1,0 +1,43 @@
+{
+  "checks": [
+    "Description, mission and vision match exact constants in served HTML and rendered text",
+    "Metadata, canonical and restricted Organization JSON-LD verified",
+    "One H1, required IDs and allowed link destinations",
+    "No unverified placeholders in published HTML or visible content",
+    "No horizontal overflow at 161 widths from 320 through 1920",
+    "Mobile modal focus trap, Escape, focus return, body scroll lock and anchor close",
+    "Founder and FAQ keyboard disclosures",
+    "Keyboard skip link",
+    "Reduced motion disables smooth scroll; no animations",
+    "200% CSS zoom/reflow and 200% body/control text stress test",
+    "All rendered images load",
+    "Static public copy readable with JavaScript disabled",
+    "Robots, sitemap and SEO image/favicon assets served",
+    "Text contrast pairs >= 4.5:1",
+    "No browser errors/warnings, failed or third-party requests"
+  ],
+  "screenshots": [
+    "360.png",
+    "390.png",
+    "768.png",
+    "1024.png",
+    "1440.png"
+  ],
+  "console": [],
+  "failures": [],
+  "externalRequests": [],
+  "contrast": {
+    "soft/bg": 7.01,
+    "muted/bg": 5.31,
+    "teal/bg": 4.87,
+    "teal/white": 5.01,
+    "smallTeal/mint": 5.28,
+    "smallTeal/sky": 5.46,
+    "smallTeal/sand": 5.44,
+    "soft/white": 7.2,
+    "muted/mint": 4.7,
+    "onDark/navy": 10.55,
+    "ink/bright": 7.7
+  },
+  "overflowWidths": []
+}

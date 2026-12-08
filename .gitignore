@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.angular/
+review/*.html
+
+.env
+.env.*
+*.pem
+*.key
+*.log

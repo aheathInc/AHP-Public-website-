@@ -1,0 +1,452 @@
+@font-face
+@font-face
+*
+html
+body
+a
+button
+a:focus-visible,button:focus-visible,summary:focus-visible
+::selection
+header,main,footer
+header
+nav
+nav a:hover,.text-link:hover
+.nav-action
+.menu
+.hero
+h1
+h1 span
+p
+ .hero-copy>p
+.actions
+.button
+.button:hover
+.primary
+.primary:hover
+.hero-note
+.dot
+.care-preview
+.preview-head
+.preview-label
+.preview-intro
+.preview-intro>span
+.preview-intro h2
+.journey>div
+.step-symbol
+.journey h3
+.journey p
+.preview-foot
+section
+.section-label
+h2
+.intro
+.service-list
+.service-list article
+.service-number
+.service-list h3
+.service-list p
+.how
+.how ol
+.how li
+.how h3
+.how li p
+.providers
+.providers .section-label
+.providers p
+.light
+.provider-types
+.provider-types span
+.faq
+details
+summary
+details p
+.closing
+.closing p
+footer
+footer span
+.skip
+.skip:focus
+@media(max-width:800px)
+header
+.menu
+nav
+nav.open
+nav a
+.hero
+.hero-copy>p
+.care-preview
+.actions
+.text-link
+section
+.service-list article
+.service-list p
+.service-list article>span:last-child
+.how,.providers,.faq
+.providers
+.closing
+footer
+footer p
+footer span
+.preview-intro h2
+@media(prefers-reduced-motion:reduce)
+html
+.button
+.button:hover
+
+/* Human Care public-site photographic composition. */
+:root
+body
+header
+.hero
+.hero-copy
+.hero h1
+.hero-visual
+.hero-photo
+.hero-visual:before
+.photo-caption
+.photo-caption strong
+.photo-caption span:not(.care-mark)
+.care-mark
+.image-tag
+.care-strip
+.care-strip span:first-child
+.intro
+.service-list
+.service-list article
+.service-list article:nth-child(2)
+.service-list article:nth-child(3)
+.service-list article:nth-child(4)
+.service-list p
+.service-list h3
+.service-symbol
+.service-list article>span:last-child
+.how
+.how-photo
+.how h2
+.how ol
+.providers
+.provider-visual>img
+.provider-visual>p
+.provider-types
+.provider-types span
+.closing
+@media(max-width:800px)
+.hero
+.hero-visual
+.hero-photo
+.photo-caption
+.photo-caption strong
+.image-tag
+.care-strip
+.care-strip span:first-child
+.intro
+.service-list
+.service-list article
+.service-list h3
+.providers
+.provider-visual>img
+.how h2
+.how-photo
+@media(prefers-reduced-motion:no-preference)
+.hero-copy
+@keyframes care-enter
+from
+to
+
+
+/* Stage 1: navigation and hero layout; existing palette and type retained. */
+.site-header
+
+.nav-container
+
+.nav-container>a
+.nav-container img
+
+.site-header .nav-action,.hero .button
+
+.hero
+
+.hero-copy
+.hero .hero-note
+
+.hero-copy>p
+.hero .actions
+.hero .text-link
+
+.hero-visual
+.hero-visual:before
+.hero-photo
+
+.hero .photo-caption
+
+.hero .photo-caption strong
+.skip
+
+@media(max-width:1000px) and (min-width:801px)
+.site-header nav
+.nav-container
+.nav-container img
+.hero
+
+@media(max-width:800px)
+.site-header .menu
+.site-header nav
+.hero
+.hero-visual
+.hero .photo-caption
+.hero .actions
+.hero .hero-note
+
+
+/* Motion is progressive enhancement: content remains visible without animation. */
+.hero-copy
+
+.menu-line
+
+.menu[aria-expanded="true"] .top
+
+.menu[aria-expanded="true"] .middle
+
+.menu[aria-expanded="true"] .bottom
+
+@media(prefers-reduced-motion:no-preference)
+
+ .service-list article
+
+ @media(hover:hover)
+.service-list article:hover
+
+ @media(max-width:800px)
+.site-header nav.open
+
+ @keyframes menu-arrive
+from
+to
+
+@media(prefers-reduced-motion:reduce)
+.menu-line
+.hero-copy,.site-header nav.open
+
+
+/* Stage 2: service navigation and information grouping. */
+.care-strip
+
+.care-strip a
+
+.care-strip a:hover
+
+.intro
+
+.intro>h2
+.intro>p
+
+.service-list
+
+.service-list article
+
+.service-symbol
+
+.service-list article:focus-visible
+
+@media(max-width:1180px)
+.care-strip
+
+@media(max-width:1000px)
+.service-list
+
+@media(max-width:600px)
+.intro
+.service-list
+.care-strip
+
+
+.intro>.service-context
+
+
+/* Photographic cards: fade imagery into the existing surface palette. */
+.service-list article
+
+.service-list article:nth-child(2)
+
+.service-list article:nth-child(3)
+
+.service-list article:nth-child(4)
+
+.service-photo
+
+.service-photo img
+
+.service-photo:after
+
+#service-ufuatiliaji .service-photo img
+
+
+/* Closing invitation and footer: shared alignment, quieter hierarchy. */
+.closing
+
+.closing-copy>img
+
+.closing h2
+.closing-action p
+.closing .button
+
+.site-footer
+
+.footer-brand img
+.footer-brand p
+
+.footer-information
+.site-footer nav
+
+.site-footer nav a
+.site-footer span
+
+@media(max-width:1180px)
+.closing
+
+@media(max-width:800px)
+.closing
+.closing-action p
+.site-footer
+.footer-information
+.site-footer nav
+.footer-brand p
+.closing-copy>img
+
+
+/* Sequential onboarding and a focused question list. */
+.how
+
+.how h2
+.how-heading>p
+
+.how .how-steps
+
+.how .how-steps li
+
+.step-number
+
+.how-steps h3
+.how-steps p
+
+.faq
+
+.faq h2
+.faq details
+.faq details:first-child
+
+.faq summary
+
+.faq summary::-webkit-details-marker
+.faq-toggle
+
+.faq details[open] .faq-toggle
+.faq details p
+
+@media(hover:hover) and (prefers-reduced-motion:no-preference)
+.how-steps li
+.how-steps li:hover
+
+@media(max-width:800px)
+.how,.faq
+.how .how-steps
+.how .how-steps li
+.step-number
+.faq h2
+.faq details p
+.faq summary
+
+@media(prefers-reduced-motion:reduce)
+.faq-toggle
+
+
+/* Founder statement supplied by AFRONEOHEALTH. */
+.founder
+
+.founder-portrait img
+
+.founder-message h2
+.founder-message>p
+
+.founder-statement
+.founder-statement summary
+.founder-statement p
+
+.founder-signature
+.founder-signature p
+
+@media(max-width:800px)
+.founder
+.founder-portrait
+.founder-message h2
+
+
+/* Distinct organisation vision and personal founder statement. */
+.vision
+
+.vision h2
+.vision p
+
+.founder
+.founder-message blockquote
+
+.site-footer nav
+
+@media(max-width:800px)
+.vision
+.site-footer nav
+
+
+#service-miadi .service-photo img
+
+#service-vipimo .service-photo img
+
+#service-ufuatiliaji .service-photo img
+
+
+/* Keep subjects clear: restrained edge fades and image-specific framing. */
+.service-photo
+
+.service-photo:after
+
+#service-miadi .service-photo img
+
+#service-vipimo .service-photo img
+
+#service-ufuatiliaji .service-photo img
+
+.provider-visual>img
+
+
+/* Care navigation: luminous glass edge with bounded interaction feedback. */
+.care-strip
+
+.care-strip a
+
+.care-strip a::before
+
+.care-strip a:focus-visible
+
+@media(hover:hover)
+.care-strip a:hover
+
+@media(hover:hover) and (prefers-reduced-motion:no-preference)
+.care-strip a:hover
+.care-strip a:hover::before
+
+.care-strip a:active
+
+@keyframes care-glass-sweep
+to
+
+@media(max-width:600px)
+.care-strip
+.care-strip a
+
+@media(prefers-reduced-motion:reduce)
+.care-strip a
+.care-strip a::before
+
+@media(forced-colors:active)
+.care-strip,.care-strip a
+.care-strip a:focus-visible

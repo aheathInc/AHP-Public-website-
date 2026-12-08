@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "projects": {
+    "public-web": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "index": "src/index.html",
+            "tsConfig": "tsconfig.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public",
+                "output": "public-site",
+                "ignore": [
+                  "robots.txt",
+                  "sitemap.xml",
+                  "images/sources.json",
+                  "images/service-sources.json"
+                ]
+              },
+              {
+                "glob": "{robots.txt,sitemap.xml}",
+                "input": "public",
+                "output": "/"
+              }
+            ],
+            "styles": [
+              "src/styles.css"
+            ],
+            "outputPath": "dist/public-web",
+            "deployUrl": "/public-site/",
+            "outputHashing": "all"
+          }
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "buildTarget": "public-web:build"
+          }
+        }
+      }
+    }
+  },
+  "cli": {
+    "analytics": false
+  }
+}

@@ -1,0 +1,45 @@
+.providers {
+  background: #f0f5f3;
+  padding-block: 100px;
+}
+.heading {
+  max-width: 800px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 48px;
+}
+.cards article {
+  padding: 26px 24px;
+  border: 1px solid var(--line);
+  border-bottom: 3px solid var(--navy);
+  border-radius: 6px;
+  background: white;
+}
+.cards h3 {
+  font-size: 17px;
+  margin: 0 0 8px;
+  line-height: 1.35;
+}
+.cards p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin: 0;
+}
+@media (max-width: 899px) {
+  .providers {
+    padding-block: 64px;
+  }
+  .cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
+@media (max-width: 599px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
