@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-08",
+  "source": "AHP/apps/public-web working tree including uncommitted UI changes",
+  "destination": "https://github.com/aheathInc/AHP-Public-website-.git",
+  "scope": "public website only",
+  "install": "pnpm install --frozen-lockfile --ignore-scripts: passed",
+  "build": "pnpm build: passed, including prerender and approved-copy assertions",
+  "verify": "pnpm verify: passed",
+  "output": "dist/public-web/browser",
+  "secret_scan": "No candidate credentials or private-key files found",
+  "deployment": "No server changes",
+  "push": "Blocked by GitHub 403: write access missing for Anonymousd407"
+}
