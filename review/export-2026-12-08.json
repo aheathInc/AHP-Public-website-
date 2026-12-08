@@ -9,5 +9,5 @@
   "output": "dist/public-web/browser",
   "secret_scan": "No candidate credentials or private-key files found",
   "deployment": "No server changes",
-  "push": "Blocked by GitHub 403: write access missing for Anonymousd407"
+  "push": "Write access confirmed after owner granted repository permissions; ready for publication."
 }
