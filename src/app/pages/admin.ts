@@ -1,7 +1,7 @@
 import { Component, OnInit, computed, inject, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { RouterLink } from "@angular/router";
-import { PAGES } from "../content/site-content";
+import { ASSETS, PAGES } from "../content/site-content";
 import {
   NewsService,
   Post,
@@ -39,7 +39,11 @@ const blank = (): PostDraft => ({
 })
 export class AdminPage implements OnInit {
   readonly page = PAGES.admin;
+  readonly assets = ASSETS;
   readonly view = signal<View>("loading");
+  /** Sign-in and status screens use the centred card layout. */
+  readonly gate = computed(() => this.view() !== "list" && this.view() !== "edit");
+  readonly showPassword = signal(false);
   readonly email = signal("");
   readonly posts = signal<Post[]>([]);
   readonly editing = signal<Post | null>(null);
