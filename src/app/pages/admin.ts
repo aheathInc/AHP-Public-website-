@@ -70,9 +70,14 @@ export class AdminPage implements OnInit {
   }
 
   private async enter() {
-    if (!(await this.news.isAdmin())) return this.view.set("not-admin");
-    await this.refresh();
-    this.view.set("list");
+    try {
+      if (!(await this.news.isAdmin())) return this.view.set("not-admin");
+      await this.refresh();
+      this.view.set("list");
+    } catch (e) {
+      this.fail(e);
+      this.view.set("signed-out");
+    }
   }
 
   private async refresh() {
@@ -80,13 +85,23 @@ export class AdminPage implements OnInit {
   }
 
   private fail(e: unknown) {
-    const message = e instanceof Error ? e.message : String(e);
+    // Supabase returns plain error objects, not Error instances.
+    const message =
+      e && typeof e === "object" && "message" in e
+        ? String((e as { message: unknown }).message)
+        : typeof e === "string"
+          ? e
+          : "";
     this.error.set(
       /duplicate key|posts_slug_key/.test(message)
         ? "Another post already uses this web address. Change the address and save again."
         : /Invalid login/.test(message)
           ? "That email and password didn’t match. Please try again."
-          : message || "Something went wrong. Please try again.",
+          : /permission denied|42501/.test(message)
+            ? "The news database isn’t fully set up yet. Run the latest supabase/schema.sql in the Supabase SQL Editor, then try again."
+            : /Email not confirmed/.test(message)
+              ? "This login hasn’t been confirmed yet. In Supabase, open Authentication → Users and confirm it."
+              : message || "Something went wrong. Please try again.",
     );
   }
 

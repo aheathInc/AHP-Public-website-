@@ -1,6 +1,18 @@
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { resolve, extname, sep } from "node:path";
+import { readFileSync, existsSync } from "node:fs";
+// Apply the same security headers the production host sends (vercel.json),
+// so local checks catch anything the Content-Security-Policy would block.
+const hostHeaders = existsSync("vercel.json")
+  ? Object.fromEntries(
+      (JSON.parse(readFileSync("vercel.json", "utf8")).headers ?? [])
+        .filter((h) => h.source === "/(.*)")
+        .flatMap((h) => h.headers)
+        .filter((h) => h.key !== "Strict-Transport-Security")
+        .map((h) => [h.key, h.value]),
+    )
+  : {};
 const types = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -52,6 +64,7 @@ export function serve(root, port = 0, { fallback } = {}) {
         }
       }
       res.writeHead(status, {
+        ...(fallback ? {} : hostHeaders),
         "Content-Type": types[extname(file)] || "application/octet-stream",
         "Cache-Control": "no-store",
         "X-Content-Type-Options": "nosniff",

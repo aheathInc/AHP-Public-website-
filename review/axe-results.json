@@ -19,7 +19,7 @@
         "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
       }
     ],
-    "passes": 39
+    "passes": 36
   },
   "/patients 390": {
     "version": "4.14.1",
@@ -35,32 +35,57 @@
   "/patients 1440": {
     "version": "4.14.1",
     "violations": [],
-    "incomplete": [],
-    "passes": 40
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ],
+    "passes": 37
   },
   "/providers 390": {
     "version": "4.14.1",
     "violations": [],
-    "incomplete": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ],
     "passes": 38
   },
   "/providers 1440": {
     "version": "4.14.1",
     "violations": [],
-    "incomplete": [],
-    "passes": 40
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ],
+    "passes": 37
   },
   "/safety 390": {
     "version": "4.14.1",
     "violations": [],
-    "incomplete": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ],
     "passes": 38
   },
   "/safety 1440": {
     "version": "4.14.1",
     "violations": [],
-    "incomplete": [],
-    "passes": 40
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ],
+    "passes": 37
   },
   "/about 390": {
     "version": "4.14.1",
@@ -76,20 +101,35 @@
   "/about 1440": {
     "version": "4.14.1",
     "violations": [],
-    "incomplete": [],
-    "passes": 41
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ],
+    "passes": 38
   },
   "/faq 390": {
     "version": "4.14.1",
     "violations": [],
-    "incomplete": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ],
     "passes": 39
   },
   "/faq 1440": {
     "version": "4.14.1",
     "violations": [],
-    "incomplete": [],
-    "passes": 42
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ],
+    "passes": 39
   },
   "/news 390": {
     "version": "4.14.1",
@@ -105,8 +145,13 @@
   "/news 1440": {
     "version": "4.14.1",
     "violations": [],
-    "incomplete": [],
-    "passes": 40
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ],
+    "passes": 37
   },
   "/news/post 390": {
     "version": "4.14.1",
@@ -128,19 +173,29 @@
         "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
       }
     ],
-    "passes": 39
+    "passes": 36
   },
   "/admin 390": {
     "version": "4.14.1",
     "violations": [],
-    "incomplete": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ],
     "passes": 39
   },
   "/admin 1440": {
     "version": "4.14.1",
     "violations": [],
-    "incomplete": [],
-    "passes": 42
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ],
+    "passes": 39
   },
   "/no-such-page 390": {
     "version": "4.14.1",
@@ -162,6 +217,6 @@
         "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
       }
     ],
-    "passes": 40
+    "passes": 37
   }
 }

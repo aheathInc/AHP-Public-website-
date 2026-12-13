@@ -12,7 +12,7 @@
 /* Main layout */
 .footer-top {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1.15fr 1.2fr;
+  grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
   gap: 30px;
   padding-bottom: 55px;
 }
@@ -257,7 +257,7 @@
   }
 
   .footer-top {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 30px;
     padding-bottom: 40px;
   }
@@ -289,4 +289,31 @@
     flex-wrap: wrap;
     gap: 14px;
   }
+}
+.footer-contact > a.reach-us {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.footer-contact > a.reach-us:hover {
+  background: var(--teal);
+  color: white;
+  transform: translateY(-2px);
+}
+.footer-contact .email {
+  margin: 12px 0 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.footer-top > * {
+  min-width: 0;
 }
