@@ -322,6 +322,20 @@ ul.social-links {
   padding: 0;
   list-style: none;
 }
+.social-links .soon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #e4eaf0;
+  border-radius: 50%;
+  color: var(--navy);
+  cursor: default;
+}
+.social-links svg {
+  fill: currentColor;
+}
 .app-badges {
   display: flex;
   flex-wrap: wrap;
@@ -330,28 +344,41 @@ ul.social-links {
 }
 .footer-contact .app-badge {
   display: inline-flex;
-  flex-direction: column;
-  justify-content: center;
+  align-items: center;
+  gap: 10px;
   min-height: 48px;
-  padding: 6px 16px;
+  padding: 6px 16px 6px 12px;
   border-radius: 10px;
   background: #061b2d;
   color: #fff;
   font-size: 15px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.15;
   text-decoration: none;
   transition: background 0.2s ease, transform 0.2s ease;
+}
+.footer-contact .app-badge svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+.footer-contact .app-badge > span:not(.sr-only) {
+  display: flex;
+  flex-direction: column;
 }
 .footer-contact .app-badge small {
   font-size: 10px;
   font-weight: 400;
   letter-spacing: 0.04em;
 }
-.footer-contact .app-badge:hover {
+.footer-contact a.app-badge:hover {
   background: var(--navy);
   color: #fff;
   transform: translateY(-2px);
+}
+.footer-contact .app-badge.soon {
+  cursor: default;
 }
 .footer-bottom-inner,
 .footer-bottom-links {

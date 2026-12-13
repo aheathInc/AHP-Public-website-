@@ -8,7 +8,7 @@
         "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
       }
     ],
-    "passes": 35
+    "passes": 37
   },
   "/ 1440": {
     "version": "4.14.1",
@@ -19,7 +19,7 @@
         "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
       }
     ],
-    "passes": 36
+    "passes": 38
   },
   "/platform 390": {
     "version": "4.14.1",
@@ -272,7 +272,7 @@
         "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
       }
     ],
-    "passes": 39
+    "passes": 41
   },
   "/admin 1440": {
     "version": "4.14.1",
@@ -283,7 +283,7 @@
         "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
       }
     ],
-    "passes": 39
+    "passes": 41
   },
   "/no-such-page 390": {
     "version": "4.14.1",
