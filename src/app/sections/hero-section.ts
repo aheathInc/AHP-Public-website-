@@ -54,10 +54,10 @@ import { Reveal } from "../reveal";
         </div>
         <figure class="hero-photo">
           <img
-            [src]="assets + 'images/care.webp'"
-            alt="Healthcare professional using a phone, illustrating digital care"
-            width="1200"
-            height="800"
+            [src]="assets + 'images/telehealth-call.webp'"
+            alt="A doctor on a laptop video call with a patient who is at home"
+            width="1600"
+            height="1200"
             fetchpriority="high"
           />
           <figcaption>Illustrative photograph.</figcaption>
