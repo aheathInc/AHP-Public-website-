@@ -11,6 +11,7 @@ import {
   FAQS,
   STAFF_LOGIN,
   PLACEHOLDERS,
+  CONTACT_EMAIL,
   ROUTES,
   PAGES,
 } from "../src/app/content/site-content.ts";
@@ -162,6 +163,7 @@ try {
   }
   for (const [route, href] of links) {
     if (href === STAFF_LOGIN) continue;
+    if (href === "mailto:" + CONTACT_EMAIL) continue;
     if (href === "#main") continue;
     const [path, hash] = href.split("#");
     assert(known.has(path), `Forbidden link on /${route}: ${href}`);

@@ -3,6 +3,7 @@ import { Component } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import {
   ASSETS,
+  CONTACT_EMAIL,
   STAFF_LOGIN,
 } from "./content/site-content";
 
@@ -59,7 +60,10 @@ import {
               Our team is here to help.
             </p>
 
-            <span>Contact details will be shared here.</span>
+            <a class="reach-us" [href]="'mailto:' + email"
+              >Reach us<span aria-hidden="true"> →</span></a
+            >
+            <p class="email">{{ email }}</p>
           </div>
 
 
@@ -94,5 +98,6 @@ import {
 export class SiteFooter {
   readonly assets = ASSETS;
   readonly staffLogin = STAFF_LOGIN;
+  readonly email = CONTACT_EMAIL;
   readonly year = new Date().getFullYear();
 }

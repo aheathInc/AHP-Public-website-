@@ -15,23 +15,17 @@ import { ASSETS, NAV, STAFF_LOGIN } from "./content/site-content";
   selector: "site-header",
   standalone: true,
   imports: [RouterLink, RouterLinkActive],
-  template: `<div class="utility dark" role="region" aria-label="Site utilities">
-      <div class="container utility-inner">
-        <span>A platform by AFRONEOHEALTH</span>
-        <div class="utility-links">
-          <a routerLink="/faq">FAQs</a><a [href]="staffLogin">Staff sign in</a>
-        </div>
-      </div>
-    </div>
-    <header class="floating-header" [class.scrolled]="scrolled()">
+  template: `<header class="floating-header" [class.scrolled]="scrolled()">
       <div class="scroll-progress" [style.transform]="'scaleX(' + progress() + ')'"></div>
       <div class="container header-inner">
-        <a class="brand" routerLink="/" aria-label="A-HEALTH homepage"
-          ><strong>A-HEALTH</strong
-          ><span
-            >An integrated digital healthcare platform by AFRONEOHEALTH</span
-          ></a
-        >
+        <a class="brand" routerLink="/" aria-label="A-HEALTH by AFRONEOHEALTH, home">
+          <img
+            [src]="assets + 'brand/horizontal_full_colour.svg'"
+            alt=""
+            width="170"
+            height="48"
+          />
+        </a>
         <nav class="desktop-nav" aria-label="Main navigation">
           @for (item of nav; track item.label) {
             <a
@@ -42,8 +36,11 @@ import { ASSETS, NAV, STAFF_LOGIN } from "./content/site-content";
               >{{ item.label }}</a
             >
           }
-          <a class="start-link" routerLink="/" fragment="start">Start here</a>
         </nav>
+        <div class="header-actions">
+          <a class="staff" [href]="staffLogin">Staff sign in</a>
+          <a class="start-link" routerLink="/" fragment="start">Start here</a>
+        </div>
         <button
           #trigger
           class="menu-trigger"
@@ -76,7 +73,7 @@ import { ASSETS, NAV, STAFF_LOGIN } from "./content/site-content";
       (keydown)="trapFocus($event)"
     >
       <div class="menu-heading">
-        <h2 id="menu-title">Navigation</h2>
+        <h2 id="menu-title">Menu</h2>
         <button
           type="button"
           (click)="closeMenu()"
@@ -115,6 +112,13 @@ import { ASSETS, NAV, STAFF_LOGIN } from "./content/site-content";
             >{{ item.label }}</a
           >
         }
+        <a
+          class="menu-start"
+          routerLink="/"
+          fragment="start"
+          (click)="closeMenu()"
+          >Start here</a
+        >
         <a class="staff-link" [href]="staffLogin" (click)="closeMenu()"
           >Staff sign in</a
         >

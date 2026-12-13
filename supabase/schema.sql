@@ -77,6 +77,15 @@ drop policy if exists "Admins can delete posts" on public.posts;
 create policy "Admins can delete posts" on public.posts
   for delete to authenticated using (public.is_admin());
 
+-- Newer Supabase projects don't grant table access to the API roles
+-- automatically. Row-level security above still decides which rows each
+-- role can see or change; these grants only open the tables to the API.
+grant usage on schema public to anon, authenticated;
+grant select on public.posts to anon, authenticated;
+grant insert, update, delete on public.posts to authenticated;
+grant select on public.admins to authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
+
 -- 3. Images for posts: anyone can view, only admins can upload or remove.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('news-images', 'news-images', true, 5242880,

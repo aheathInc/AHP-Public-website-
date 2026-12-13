@@ -16,7 +16,11 @@ try {
   browser = await launchBrowser();
   for (const route of [...ROUTES, ...HIDDEN_ROUTES, "no-such-page"])
   for (const width of [390, 1440]) {
-    const page = await browser.newPage({ viewport: { width, height: 1000 } });
+    // The audit injects axe, which the site's Content-Security-Policy would block.
+    const page = await browser.newPage({
+      viewport: { width, height: 1000 },
+      bypassCSP: true,
+    });
     await page.goto(`http://127.0.0.1:${server.address().port}/${route}`, {
       waitUntil: "networkidle",
     });

@@ -7,6 +7,8 @@ export const VISION =
 // Proposed root canonical and title: owner routing/title approval required before deployment.
 export const PUBLIC_URL = "https://www.afroneohealth.com/";
 export const STAFF_LOGIN = "https://afroneohealth.com/login";
+/** Public contact address, approved by the owner on 13 December 2026. */
+export const CONTACT_EMAIL = "info@afroneohealth.com";
 export const TITLE_OPTIONS = [
   "AFRONEOHEALTH | A-HEALTH — Integrated digital healthcare platform",
   "AFRONEOHEALTH — A-HEALTH, connected and patient-centred care",

@@ -68,7 +68,7 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 104px;
+  scroll-padding-top: 92px;
 }
 body {
   margin: 0;
@@ -83,7 +83,7 @@ main {
 }
 section,
 footer {
-  scroll-margin-top: 104px;
+  scroll-margin-top: 92px;
 }
 img {
   display: block;
