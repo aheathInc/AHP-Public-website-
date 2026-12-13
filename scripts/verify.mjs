@@ -10,6 +10,7 @@ import {
   PUBLIC_URL,
   FAQS,
   STAFF_LOGIN,
+  MAP_LINKS,
   PLACEHOLDERS,
   CONTACT_EMAIL,
   ROUTES,
@@ -164,6 +165,7 @@ try {
   for (const [route, href] of links) {
     if (href === STAFF_LOGIN) continue;
     if (href === "mailto:" + CONTACT_EMAIL) continue;
+    if (href === MAP_LINKS.directions) continue;
     if (href === "#main") continue;
     const [path, hash] = href.split("#");
     assert(known.has(path), `Forbidden link on /${route}: ${href}`);

@@ -18,6 +18,13 @@ export const CONTACT_DETAILS = {
   location: "Dodoma, Tanzania",
   /** e.g. "Monday to Friday, 8:00 to 17:00 (EAT)" */
   hours: "Monday to Friday, open 24 hours",
+  /** Place searched on Google Maps for the map and directions. */
+  mapQuery: "Dodoma, Tanzania",
+};
+/** Google Maps links built from CONTACT_DETAILS.mapQuery. The embed loads only after a click. */
+export const MAP_LINKS = {
+  embed: `https://www.google.com/maps?q=${encodeURIComponent(CONTACT_DETAILS.mapQuery)}&z=12&output=embed`,
+  directions: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(CONTACT_DETAILS.mapQuery)}`,
 };
 /** Social profiles. Icons always show; each becomes a link once its URL is filled in. */
 export const SOCIAL_LINKS: readonly { label: string; href: string; icon: string }[] = [
