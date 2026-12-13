@@ -15,9 +15,9 @@ export const CONTACT_EMAIL = "info@afroneohealth.com";
  */
 export const CONTACT_DETAILS = {
   /** e.g. "Dar es Salaam, Tanzania" */
-  location: "",
+  location: "Dodoma, Tanzania",
   /** e.g. "Monday to Friday, 8:00 to 17:00 (EAT)" */
-  hours: "",
+  hours: "Monday to Friday, open 24 hours",
 };
 /** Social profiles. Icons always show; each becomes a link once its URL is filled in. */
 export const SOCIAL_LINKS: readonly { label: string; href: string; icon: string }[] = [
