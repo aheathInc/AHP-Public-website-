@@ -7,21 +7,26 @@ import {
   DestroyRef,
   inject,
 } from "@angular/core";
-import { ASSETS, NAV, STAFF_LOGIN } from "./content/site-content";@Component({
+import { NavigationEnd, Router, RouterLink, RouterLinkActive } from "@angular/router";
+import { filter } from "rxjs";
+import { ASSETS, NAV, STAFF_LOGIN } from "./content/site-content";
+
+@Component({
   selector: "site-header",
   standalone: true,
-  template: `<div class="utility dark">
+  imports: [RouterLink, RouterLinkActive],
+  template: `<div class="utility dark" role="region" aria-label="Site utilities">
       <div class="container utility-inner">
         <span>A platform by AFRONEOHEALTH</span>
         <div class="utility-links">
-          <a href="#faq">FAQs</a><a [href]="staffLogin">Staff sign in</a>
+          <a routerLink="/faq">FAQs</a><a [href]="staffLogin">Staff sign in</a>
         </div>
       </div>
     </div>
     <header class="floating-header" [class.scrolled]="scrolled()">
       <div class="scroll-progress" [style.transform]="'scaleX(' + progress() + ')'"></div>
       <div class="container header-inner">
-        <a class="brand" href="#main" aria-label="A-HEALTH homepage"
+        <a class="brand" routerLink="/" aria-label="A-HEALTH homepage"
           ><strong>A-HEALTH</strong
           ><span
             >An integrated digital healthcare platform by AFRONEOHEALTH</span
@@ -29,9 +34,14 @@ import { ASSETS, NAV, STAFF_LOGIN } from "./content/site-content";@Component({
         >
         <nav class="desktop-nav" aria-label="Main navigation">
           @for (item of nav; track item.href) {
-            <a [href]="item.href">{{ item.label }}</a>
+            <a
+              [routerLink]="item.href"
+              routerLinkActive="active"
+              ariaCurrentWhenActive="page"
+              >{{ item.label }}</a
+            >
           }
-          <a class="start-link" href="#start">Start here</a>
+          <a class="start-link" routerLink="/" fragment="start">Start here</a>
         </nav>
         <button
           #trigger
@@ -86,8 +96,22 @@ import { ASSETS, NAV, STAFF_LOGIN } from "./content/site-content";@Component({
         </button>
       </div>
       <nav aria-label="Mobile navigation">
+        <a
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          ariaCurrentWhenActive="page"
+          (click)="closeMenu()"
+          >Home</a
+        >
         @for (item of nav; track item.href) {
-          <a [href]="item.href" (click)="closeMenu()">{{ item.label }}</a>
+          <a
+            [routerLink]="item.href"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            (click)="closeMenu()"
+            >{{ item.label }}</a
+          >
         }
         <a class="staff-link" [href]="staffLogin" (click)="closeMenu()"
           >Staff sign in</a
@@ -107,6 +131,8 @@ export class SiteHeader {
   @ViewChild("trigger") private trigger!: ElementRef<HTMLButtonElement>;
   private previousOverflow = "";
   private destroy = inject(DestroyRef);
+  private router = inject(Router);
+  private measure?: () => void;
   constructor() {
     afterNextRender(() => {
       const media = matchMedia("(min-width: 900px)");
@@ -114,6 +140,13 @@ export class SiteHeader {
         if (media.matches) this.closeMenu();
       };
       media.addEventListener("change", resize);
+      const nav = this.router.events
+        .pipe(filter((e) => e instanceof NavigationEnd))
+        .subscribe(() => {
+          this.closeMenu();
+          requestAnimationFrame(() => this.measure?.());
+        });
+      this.destroy.onDestroy(() => nav.unsubscribe());
       this.destroy.onDestroy(() => {
         media.removeEventListener("change", resize);
         if (this.open()) document.body.style.overflow = this.previousOverflow;
@@ -125,6 +158,7 @@ export class SiteHeader {
         this.progress.set(max > 0 ? Math.min(window.scrollY / max, 1) : 0);
       };
       onScroll();
+      this.measure = onScroll;
       window.addEventListener("scroll", onScroll, { passive: true });
       this.destroy.onDestroy(() =>
         window.removeEventListener("scroll", onScroll),

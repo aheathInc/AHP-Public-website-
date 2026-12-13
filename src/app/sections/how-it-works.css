@@ -54,3 +54,6 @@ li p {
     border-bottom: 1px solid var(--line);
   }
 }
+.heading > .eyebrow::before {
+  margin-inline: auto;
+}

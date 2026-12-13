@@ -1,18 +1,27 @@
-import { Component, signal } from "@angular/core";
+import { Component, input, signal } from "@angular/core";
 import { FAQS } from "../content/site-content";
+import { RouterLink } from "@angular/router";
 import { Reveal } from "../reveal";
 @Component({
   selector: "faq-section",
   standalone: true,
-  imports: [Reveal],
+  imports: [Reveal, RouterLink],
   template: `<section
     id="faq"
     class="container section faq"
     aria-labelledby="faq-heading"
   >
     <div reveal>
-      <p class="eyebrow">Resources</p>
-      <h2 id="faq-heading">Frequently asked questions.</h2>
+      @if (intro()) {
+        <p class="eyebrow">Resources</p>
+        <h2 id="faq-heading">Frequently asked questions.</h2>
+      } @else {
+        <h2 id="faq-heading" class="faq-side">Common questions</h2>
+        <p class="faq-side-text">
+          Still unsure? Read about
+          <a routerLink="/safety">privacy and safety</a>.
+        </p>
+      }
     </div>
     <div>
       @for (item of faqs; track item.q; let i = $index) {
@@ -46,6 +55,7 @@ import { Reveal } from "../reveal";
 })
 export class FaqSection {
   readonly faqs = FAQS;
+  readonly intro = input(true);
   readonly expanded = signal<ReadonlySet<number>>(new Set([0]));
   isOpen(i: number) {
     return this.expanded().has(i);

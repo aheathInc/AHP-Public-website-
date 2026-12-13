@@ -1,4 +1,4 @@
-import { Component, signal } from "@angular/core";
+import { Component, OnInit, input, signal } from "@angular/core";
 import { ASSETS } from "../content/site-content";
 import { FOUNDER } from "../content/founder";
 import { Reveal } from "../reveal";
@@ -49,9 +49,14 @@ import { Parallax } from "../parallax";
   </section>`,
   styleUrl: "./founder-statement.css",
 })
-export class FounderStatement {
+export class FounderStatement implements OnInit {
+  /** Show the full statement from the start (used on the About page). */
+  readonly open = input(false);
   readonly founder = FOUNDER;
   readonly assets = ASSETS;
   readonly fullStatement = FOUNDER.originalText.slice(5, -2);
   readonly expanded = signal(false);
+  ngOnInit() {
+    this.expanded.set(this.open());
+  }
 }

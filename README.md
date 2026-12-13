@@ -25,6 +25,10 @@ pnpm verify
 node scripts/static-server.mjs dist/public-web/browser 4301
 ```
 
+## Pages
+
+The site has these pages: `/` (home), `/patients`, `/providers`, `/safety`, `/about` and `/faq`, plus a `404.html` page for unknown addresses. Routes are listed in `src/app/app.routes.ts`, and page titles and headings in `PAGES` in `src/app/content/site-content.ts`. The build prerenders each page to its own `index.html` (for example `about/index.html`), so any static host serves them without rewrites: Vercel, Netlify, Cloudflare Pages, GitHub Pages or a plain web server. To add a page, add it to `PAGES` and `ROUTES`, create its component in `src/app/pages/`, and add it to the route table.
+
 Alternatively set `CHROME_PATH` to an installed Chromium executable. The build generates metadata, compiles Angular, packages assets under `/public-site/`, and prerenders the single page with a build-time browser. This is a static DOM snapshot, not Angular SSR or hydration. The complete deploy artifact is `dist/public-web/browser/`, including its `index.html`, `public-site/`, `robots.txt` and `sitemap.xml`. Do not deploy raw `ng build` output: it omits the metadata/prerender steps.
 
 ## Content and assets

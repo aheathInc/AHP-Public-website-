@@ -1,5 +1,6 @@
 
 import { Component } from "@angular/core";
+import { RouterLink } from "@angular/router";
 import {
   ASSETS,
   STAFF_LOGIN,
@@ -8,6 +9,7 @@ import {
 @Component({
   selector: "site-footer",
   standalone: true,
+  imports: [RouterLink],
   template: `
     <footer id="staff" class="site-footer">
 
@@ -34,17 +36,17 @@ import {
           <!-- Platform -->
           <nav aria-label="Platform links">
             <h2>Platform</h2>
-            <a href="#platform">Overview</a>
-            <a href="#p">For patients</a>
-            <a href="#pr">For providers</a>
-            <a href="#safety">Privacy &amp; safety</a>
+            <a routerLink="/" fragment="platform">Overview</a>
+            <a routerLink="/patients">For patients</a>
+            <a routerLink="/providers">For providers</a>
+            <a routerLink="/safety">Privacy &amp; safety</a>
           </nav>
 
           <!-- Company -->
           <nav aria-label="Company links">
             <h2>Company</h2>
-            <a href="#about">About us</a>
-            <a href="#faq">FAQs</a>
+            <a routerLink="/about">About us</a>
+            <a routerLink="/faq">FAQs</a>
             <a [href]="staffLogin">Staff sign in</a>
           </nav>
 
@@ -77,7 +79,7 @@ import {
             class="footer-bottom-links"
             aria-label="Legal links"
           >
-            <a href="#safety">Privacy Policy</a>
+            <a routerLink="/safety">Privacy and safety</a>
 
 
           </nav>

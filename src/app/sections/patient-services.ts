@@ -1,11 +1,12 @@
-import { Component } from "@angular/core";
+import { Component, input } from "@angular/core";
+import { RouterLink } from "@angular/router";
 import { PLATFORM_AREAS, COPY, ASSETS } from "../content/site-content";
 import { Reveal } from "../reveal";
 import { Parallax } from "../parallax";
 @Component({
-  selector: "patient-services",
+  selector: "platform-section",
   standalone: true,
-  imports: [Reveal, Parallax],
+  imports: [Reveal],
   template: ` <section
       id="platform"
       class="container section"
@@ -28,13 +29,23 @@ import { Parallax } from "../parallax";
           </article>
         }
       </div>
-    </section>
-    <section
+    </section>`,
+  styleUrl: "./patient-services.css",
+})
+export class PlatformSection {
+  readonly tiles = PLATFORM_AREAS;
+}
+
+@Component({
+  selector: "patient-intro",
+  standalone: true,
+  imports: [Reveal, Parallax, RouterLink],
+  template: `<section
       id="p"
       class="container section patient-intro"
       aria-labelledby="patients-heading"
     >
-      <div id="how">
+      <div reveal>
         <p class="eyebrow">For patients and families</p>
         <h2 id="patients-heading">
           Understand your care. Follow every next step.
@@ -43,6 +54,13 @@ import { Parallax } from "../parallax";
           connected: review appointments, prescriptions and next steps in the
           app.
         </p>
+        @if (link()) {
+          <a class="text-link" routerLink="/patients"
+            >Explore care for patients and families<span aria-hidden="true">
+              →</span
+            ></a
+          >
+        }
       </div>
       <figure parallax [parallax]="0.06">
         <img
@@ -57,8 +75,9 @@ import { Parallax } from "../parallax";
     </section>`,
   styleUrl: "./patient-services.css",
 })
-export class PatientServices {
-  readonly tiles = PLATFORM_AREAS;
+export class PatientIntro {
+  /** Show a link to the patients page (used on the home page). */
+  readonly link = input(false);
   readonly copy = COPY;
   readonly assets = ASSETS;
 }

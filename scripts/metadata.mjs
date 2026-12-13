@@ -4,6 +4,7 @@ import {
   PUBLIC_URL,
   TITLE_OPTIONS,
   ASSETS,
+  ROUTES,
 } from "../src/app/content/site-content.ts";
 const escape = (s) =>
   s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
@@ -47,5 +48,5 @@ await writeFile(
 );
 await writeFile(
   "public/sitemap.xml",
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${PUBLIC_URL}</loc></url></urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${ROUTES.map((r) => `<url><loc>${new URL(r, PUBLIC_URL).href}</loc></url>`).join("")}</urlset>\n`,
 );

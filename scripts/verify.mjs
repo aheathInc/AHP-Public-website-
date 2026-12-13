@@ -11,6 +11,8 @@ import {
   FAQS,
   STAFF_LOGIN,
   PLACEHOLDERS,
+  ROUTES,
+  PAGES,
 } from "../src/app/content/site-content.ts";
 import { FOUNDER } from "../src/app/content/founder.ts";
 const root = "dist/public-web/browser";
@@ -29,16 +31,36 @@ for (const [name, value] of Object.entries({
   );
 }
 await mkdir("review/screenshots", { recursive: true });
-const html = await readFile(`${root}/index.html`, "utf8");
-for (const text of [DESCRIPTION, MISSION, VISION, ...FAQS.map((x) => x.a)])
-  assert(html.includes(text), "Static HTML missing approved content");
-assert(html.includes(FOUNDER.name), "Approved founder missing from HTML");
-for (const paragraph of FOUNDER.originalText.slice(5, -2)) {
+const fileFor = (route) => `${root}/${route ? route + "/" : ""}index.html`;
+const pages = Object.fromEntries(
+  await Promise.all(
+    ROUTES.map(async (r) => [r, await readFile(fileFor(r), "utf8")]),
+  ),
+);
+const html = pages[""];
+const notFoundHtml = await readFile(`${root}/404.html`, "utf8");
+for (const text of [DESCRIPTION, MISSION, VISION])
+  assert(html.includes(text), "Home page HTML missing approved content");
+for (const text of [MISSION, VISION])
+  assert(pages.about.includes(text), "About page HTML missing approved content");
+for (const text of FAQS.map((x) => x.a))
+  assert(pages.faq.includes(text), "FAQ page HTML missing approved answers");
+for (const route of ["", "about"]) {
+  assert(pages[route].includes(FOUNDER.name), "Approved founder missing from HTML");
+  for (const paragraph of FOUNDER.originalText.slice(5, -2))
+    assert(
+      pages[route].includes(paragraph),
+      "Approved founder statement missing from static HTML",
+    );
+}
+for (const route of ROUTES) {
+  const canonical = new URL(route, PUBLIC_URL).href;
   assert(
-    html.includes(paragraph),
-    "Approved founder statement missing from static HTML",
+    pages[route].includes(`<link rel="canonical" href="${canonical}">`),
+    `/${route}: canonical`,
   );
 }
+assert(notFoundHtml.includes('name="robots" content="noindex"'));
 const server = await serve(root);
 const url = `http://127.0.0.1:${server.address().port}/`;
 let browser;
@@ -101,34 +123,49 @@ try {
   for (const k of ["founder", "sameAs", "contactPoint", "address", "telephone"])
     assert(!(k in org));
   ok("Metadata, canonical and restricted Organization JSON-LD verified");
-  assert.equal(await page.locator("h1").count(), 1);
-  for (const a of await page.locator("a").all()) {
-    const href = await a.getAttribute("href");
-    assert(
-      href === STAFF_LOGIN ||
-        [
-          "#p",
-          "#pr",
-          "#how",
-          "#about",
-          "#faq",
-          "#main",
-          "#platform",
-          "#safety",
-          "#start",
-          "#contact",
-        ].includes(href),
-      `Forbidden CTA: ${href}`,
+  // Every page: one H1, links only to known pages, sections or the staff portal.
+  const known = new Set(ROUTES.map((r) => "/" + r));
+  const ids = {};
+  for (const route of ROUTES) {
+    await page.goto(url + route, { waitUntil: "networkidle" });
+    assert.equal(await page.locator("h1").count(), 1, `/${route}: one H1`);
+    ids["/" + route] = new Set(
+      await page.locator("[id]").evaluateAll((es) => es.map((e) => e.id)),
     );
-    if (href.startsWith("#")) assert.equal(await page.locator(href).count(), 1);
+    for (const placeholder of Object.values(PLACEHOLDERS)) {
+      assert(
+        !(await page.locator("body").innerText()).includes(placeholder),
+        "Published placeholder",
+      );
+      assert(!pages[route].includes(placeholder), "Placeholder in prerendered HTML");
+    }
   }
-  for (const id of ["p", "pr", "how", "about", "faq", "staff"])
-    assert.equal(await page.locator("#" + id).count(), 1);
-  ok("One H1, required IDs and allowed link destinations");
-  for (const placeholder of Object.values(PLACEHOLDERS)) {
-    assert(!(await page.locator("body").innerText()).includes(placeholder), "Published placeholder");
-    assert(!html.includes(placeholder), "Placeholder in prerendered HTML");
+  const links = [];
+  for (const route of ROUTES) {
+    await page.goto(url + route, { waitUntil: "networkidle" });
+    for (const href of await page
+      .locator("a")
+      .evaluateAll((as) => as.map((a) => a.getAttribute("href"))))
+      links.push([route, href]);
   }
+  for (const [route, href] of links) {
+    if (href === STAFF_LOGIN) continue;
+    if (href === "#main") continue;
+    const [path, hash] = href.split("#");
+    assert(known.has(path), `Forbidden link on /${route}: ${href}`);
+    if (hash) assert(ids[path].has(hash), `Missing target on ${path}: #${hash}`);
+  }
+  for (const [path, list] of Object.entries({
+    "/": ["start", "platform", "p", "pr", "about", "staff"],
+    "/patients": ["how", "p"],
+    "/providers": ["pr", "platform"],
+    "/safety": ["safety"],
+    "/about": ["about"],
+    "/faq": ["faq"],
+  }))
+    for (const id of list) assert(ids[path].has(id), `${path} needs #${id}`);
+  ok("Every page: one H1, required IDs and allowed link destinations");
+  await page.goto(url, { waitUntil: "networkidle" });
   ok("No unverified placeholders in published HTML or visible content");
   for (const width of [360, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: width < 600 ? 844 : 1000 });
@@ -137,6 +174,9 @@ try {
         img.loading = "eager";
         await img.decode().catch(() => {});
       }
+      // Show scroll-revealed content so full-page screenshots are complete.
+      for (const el of document.querySelectorAll(".reveal"))
+        el.classList.remove("reveal");
       window.scrollTo(0, 0);
     });
     await page.screenshot({
@@ -145,16 +185,39 @@ try {
     });
     result.screenshots.push(`${width}.png`);
   }
-  for (let width = 320; width <= 1920; width += 10) {
-    await page.setViewportSize({ width, height: 900 });
-    const o = await page.evaluate(() => ({
-      scroll: document.documentElement.scrollWidth,
-      client: document.documentElement.clientWidth,
-    }));
-    if (o.scroll > o.client) result.overflowWidths.push(width);
+  for (const route of ROUTES) {
+    if (route) {
+      await page.goto(url + route, { waitUntil: "networkidle" });
+      for (const width of [390, 1440]) {
+        await page.setViewportSize({ width, height: width < 600 ? 844 : 1000 });
+        await page.evaluate(async () => {
+          for (const img of document.images) {
+            img.loading = "eager";
+            await img.decode().catch(() => {});
+          }
+          for (const el of document.querySelectorAll(".reveal"))
+            el.classList.remove("reveal");
+          window.scrollTo(0, 0);
+        });
+        await page.screenshot({
+          path: `review/screenshots/${route}-${width}.png`,
+          fullPage: true,
+        });
+        result.screenshots.push(`${route}-${width}.png`);
+      }
+    }
+    for (let width = 320; width <= 1920; width += 10) {
+      await page.setViewportSize({ width, height: 900 });
+      const o = await page.evaluate(() => ({
+        scroll: document.documentElement.scrollWidth,
+        client: document.documentElement.clientWidth,
+      }));
+      if (o.scroll > o.client) result.overflowWidths.push(`/${route} ${width}`);
+    }
   }
   assert.deepEqual(result.overflowWidths, []);
-  ok("No horizontal overflow at 161 widths from 320 through 1920");
+  ok("No horizontal overflow on any page at 161 widths from 320 through 1920");
+  await page.goto(url, { waitUntil: "networkidle" });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.evaluate(() => scrollTo(0, 0));
   await page
@@ -187,15 +250,42 @@ try {
     .getByRole("button", { name: "Open navigation", exact: true })
     .click();
   await dialog.getByRole("link", { name: "Patients", exact: true }).click();
+  await page.waitForURL(url + "patients");
   assert(!(await dialog.isVisible()));
   await page.waitForFunction(
     () =>
-      document.activeElement?.getAttribute("aria-label") === "Open navigation" &&
+      document.activeElement?.id === "main" &&
       document.body.style.overflow !== "hidden",
   );
-  ok(
-    "Mobile modal focus trap, Escape, focus return, body scroll lock and anchor close",
+  assert.equal(
+    await page.locator("h1").textContent().then((t) => t.trim()),
+    PAGES.patients.heading,
   );
+  ok(
+    "Mobile modal focus trap, Escape, scroll lock; menu link navigates, closes and focuses the new page",
+  );
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(url, { waitUntil: "networkidle" });
+  await page
+    .getByRole("navigation", { name: "Main navigation" })
+    .getByRole("link", { name: "About", exact: true })
+    .click();
+  await page.waitForURL(url + "about");
+  assert.equal(await page.title(), PAGES.about.title);
+  assert.equal(
+    await page.locator('link[rel="canonical"]').getAttribute("href"),
+    new URL("about", PUBLIC_URL).href,
+  );
+  assert.equal(
+    await page
+      .getByRole("navigation", { name: "Main navigation" })
+      .getByRole("link", { name: "About", exact: true })
+      .getAttribute("aria-current"),
+    "page",
+  );
+  ok("In-page navigation updates title, canonical and current-page link");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(url, { waitUntil: "networkidle" });
   const founder = page.getByRole("button", {
     name: "Read the full statement",
     exact: true,
@@ -210,6 +300,7 @@ try {
   );
   assert(await page.locator("#founder-full-statement").isVisible());
   await page.keyboard.press("Enter");
+  await page.goto(url + "faq", { waitUntil: "networkidle" });
   const faq = page.getByRole("button", {
     name: "Are all services free?",
     exact: true,
@@ -290,12 +381,18 @@ try {
   ok("All rendered images load");
   const nojs = await browser.newContext({ javaScriptEnabled: false });
   const staticPage = await nojs.newPage();
-  await staticPage.goto(url);
-  assert.equal(
-    await staticPage.locator('[data-content="mission"]').textContent(),
-    MISSION,
+  for (const route of ["", "about"]) {
+    await staticPage.goto(url + route);
+    assert.equal(
+      await staticPage.locator('[data-content="mission"]').textContent(),
+      MISSION,
+    );
+  }
+  await staticPage.goto(url + "faq");
+  assert(
+    (await staticPage.locator("main").textContent()).includes(FAQS[3].a),
   );
-  ok("Static public copy readable with JavaScript disabled");
+  ok("Static public copy readable with JavaScript disabled on every page");
   await nojs.close();
   for (const file of [
     "robots.txt",
@@ -306,7 +403,15 @@ try {
     "public-site/brand/social-preview.png",
   ])
     assert.equal((await fetch(url + file)).status, 200);
-  ok("Robots, sitemap and SEO image/favicon assets served");
+  const sitemap = await (await fetch(url + "sitemap.xml")).text();
+  for (const route of ROUTES)
+    assert(sitemap.includes(`<loc>${new URL(route, PUBLIC_URL).href}</loc>`));
+  for (const route of ROUTES)
+    assert.equal((await fetch(url + route)).status, 200, `/${route}`);
+  const missing = await fetch(url + "no-such-page");
+  assert.equal(missing.status, 404);
+  assert((await missing.text()).includes(PAGES.notFound.heading));
+  ok("Robots, sitemap, every page, 404 page and SEO image/favicon assets served");
   const L = (hex) => {
     const c = hex
       .match(/\w\w/g)

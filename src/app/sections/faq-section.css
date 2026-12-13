@@ -74,3 +74,13 @@ article p {
     gap: 24px;
   }
 }
+.faq-side {
+  margin-top: 0;
+}
+.faq-side-text {
+  color: var(--ink-soft);
+}
+.faq-side-text a {
+  color: var(--teal-text);
+  font-weight: 700;
+}
