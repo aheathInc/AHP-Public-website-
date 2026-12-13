@@ -1,13 +1,16 @@
 import { Component } from "@angular/core";
 import { COPY, ASSETS } from "../content/site-content";
+import { Reveal } from "../reveal";
+import { Parallax } from "../parallax";
 @Component({
   selector: "prevention-section",
   standalone: true,
+  imports: [Reveal, Parallax],
   template: `<section
     class="container section two-col"
     aria-labelledby="prevention-heading"
   >
-    <figure>
+    <figure reveal parallax [parallax]="0.05">
       <picture
         ><source [srcset]="assets + 'images/care.webp'" type="image/webp" />
         <img
@@ -19,7 +22,7 @@ import { COPY, ASSETS } from "../content/site-content";
           decoding="async"
       /></picture>
     </figure>
-    <div>
+    <div reveal [revealDelay]="120">
       <p class="eyebrow">Prevention and knowledge</p>
       <h2 id="prevention-heading">Prevention comes first.</h2>
       <p class="lead">{{ copy.prevention }}</p>

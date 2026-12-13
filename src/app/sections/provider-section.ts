@@ -1,10 +1,11 @@
-import { Component } from "@angular/core";
+import { Component, input } from "@angular/core";
+import { RouterLink } from "@angular/router";
 import { COPY, PROVIDERS } from "../content/site-content";
 import { Reveal } from "../reveal";
 @Component({
   selector: "provider-section",
   standalone: true,
-  imports: [Reveal],
+  imports: [Reveal, RouterLink],
   template: `<section
     id="pr"
     class="providers"
@@ -12,11 +13,13 @@ import { Reveal } from "../reveal";
   >
     <div class="container">
       <div class="heading" reveal>
-        <p class="eyebrow">For providers</p>
+        <p class="eyebrow">{{ intro() ? "For providers" : "Who it supports" }}</p>
         <h2 id="providers-heading">
           Coordinate care across the whole journey.
         </h2>
-        <p class="lead">{{ copy.providerLead }}</p>
+        @if (intro()) {
+          <p class="lead">{{ copy.providerLead }}</p>
+        }
       </div>
       <div class="cards">
         @for (provider of providers; track provider.title; let i = $index) {
@@ -26,6 +29,15 @@ import { Reveal } from "../reveal";
           </article>
         }
       </div>
+      @if (link()) {
+        <p class="more" reveal>
+          <a class="text-link" routerLink="/providers"
+            >See how A-HEALTH supports providers<span aria-hidden="true">
+              →</span
+            ></a
+          >
+        </p>
+      }
     </div>
   </section>`,
   styleUrl: "./provider-section.css",
@@ -33,4 +45,6 @@ import { Reveal } from "../reveal";
 export class ProviderSection {
   readonly copy = COPY;
   readonly providers = PROVIDERS;
+  readonly intro = input(true);
+  readonly link = input(false);
 }

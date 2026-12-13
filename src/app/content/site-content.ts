@@ -27,12 +27,84 @@ export const PLACEHOLDERS: Readonly<
   legal: "[Approved legal links]",
   download: "[App download link — awaiting public release]",
 };
+export interface PageInfo {
+  /** Route path without leading slash; "" is the home page. */
+  path: string;
+  /** Browser tab and social title. */
+  title: string;
+  /** Short label used in navigation and breadcrumbs. */
+  label: string;
+  eyebrow?: string;
+  heading?: string;
+  lead?: string;
+}
+const SUFFIX = " | AFRONEOHEALTH · A-HEALTH";
+export const PAGES = {
+  home: { path: "", title: TITLE_OPTIONS[0], label: "Home" },
+  patients: {
+    path: "patients",
+    title: "For patients and families" + SUFFIX,
+    label: "Patients",
+    eyebrow: "Patients and families",
+    heading: "Care for you and the people you look after.",
+    lead: "Create your account, choose your care, and stay connected to appointments, prescriptions and next steps.",
+  },
+  providers: {
+    path: "providers",
+    title: "For providers" + SUFFIX,
+    label: "Providers",
+    eyebrow: "For providers",
+    heading: "Built for the people who deliver care.",
+    lead: "Connect intake, consultations, orders and follow-up between the people who deliver care.",
+  },
+  safety: {
+    path: "safety",
+    title: "Privacy and safety" + SUFFIX,
+    label: "Safety",
+    eyebrow: "Privacy and safety",
+    heading: "Clear about what A-HEALTH is, and what it is not.",
+    lead: "This website does not collect patient health information.",
+  },
+  about: {
+    path: "about",
+    title: "About us" + SUFFIX,
+    label: "About",
+    eyebrow: "About AFRONEOHEALTH",
+    heading: "The company behind A-HEALTH.",
+    lead: "AFRONEOHEALTH is the company. A-HEALTH is its integrated digital healthcare platform, connecting patients, families and healthcare professionals across the journey of care.",
+  },
+  faq: {
+    path: "faq",
+    title: "Frequently asked questions" + SUFFIX,
+    label: "FAQs",
+    eyebrow: "Resources",
+    heading: "Frequently asked questions.",
+    lead: "Answers to common questions about A-HEALTH and this website.",
+  },
+  notFound: {
+    path: "404",
+    title: "Page not found" + SUFFIX,
+    label: "Page not found",
+    eyebrow: "Error 404",
+    heading: "We couldn’t find that page.",
+    lead: "The page may have moved. Use the links below to find what you need.",
+  },
+} as const satisfies Record<string, PageInfo>;
+/** Every prerendered route, in sitemap order. The 404 page is written separately. */
+export const ROUTES = [
+  PAGES.home,
+  PAGES.patients,
+  PAGES.providers,
+  PAGES.safety,
+  PAGES.about,
+  PAGES.faq,
+].map((p) => p.path);
 export const NAV = [
-  { label: "Platform", href: "#platform" },
-  { label: "Patients", href: "#p" },
-  { label: "Providers", href: "#pr" },
-  { label: "Safety", href: "#safety" },
-  { label: "About", href: "#about" },
+  { label: "Patients", href: "/patients" },
+  { label: "Providers", href: "/providers" },
+  { label: "Safety", href: "/safety" },
+  { label: "About", href: "/about" },
+  { label: "FAQs", href: "/faq" },
 ] as const;
 export const JOURNEY = [
   "Access to care",
@@ -192,15 +264,19 @@ export const START_OPTIONS = [
   {
     title: "Patient or family",
     text: "Understand the care journey",
-    href: "#p",
+    href: "/patients",
   },
-  { title: "Clinician", text: "Consultations, orders, follow-up", href: "#pr" },
+  {
+    title: "Clinician",
+    text: "Consultations, orders, follow-up",
+    href: "/providers",
+  },
   {
     title: "Facility, laboratory or pharmacy",
     text: "Intake, results, prescriptions",
-    href: "#pr",
+    href: "/providers",
   },
-  { title: "Partner", text: "Learn about the company", href: "#about" },
+  { title: "Partner", text: "Learn about the company", href: "/about" },
 ] as const;
 export const PLATFORM_AREAS = [
   ...PATIENT_AREAS.slice(0, 4),

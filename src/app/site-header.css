@@ -83,8 +83,38 @@ nav a {
   font-weight: 700;
   text-decoration: none;
 }
-nav a:hover {
-  text-decoration: underline;
+.desktop-nav a:not(.start-link) {
+  position: relative;
+}
+.desktop-nav a:not(.start-link)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  height: 2px;
+  background: var(--teal);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.desktop-nav a:not(.start-link):hover::after,
+.desktop-nav a.active::after {
+  transform: scaleX(1);
+}
+.desktop-nav a.active {
+  color: var(--teal-text);
+}
+dialog nav a.active {
+  background: var(--mint);
+  border-radius: 6px;
+}
+.start-link {
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.start-link:hover {
+  background: var(--navy-deep);
+  transform: translateY(-1px);
 }
 .start-link {
   background: var(--navy);

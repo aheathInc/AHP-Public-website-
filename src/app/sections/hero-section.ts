@@ -11,11 +11,12 @@ import {
   ASSETS,
   START_OPTIONS,
 } from "../content/site-content";
+import { RouterLink } from "@angular/router";
 import { Reveal } from "../reveal";
 @Component({
   selector: "hero-section",
   standalone: true,
-  imports: [Reveal],
+  imports: [Reveal, RouterLink],
   template: ` <section class="hero dark" aria-labelledby="hero-heading">
       <div class="container hero-grid">
         <div class="hero-copy">
@@ -42,10 +43,10 @@ import { Reveal } from "../reveal";
         </div>
         <p class="intro" data-content="description">{{ description }}</p>
         <div class="actions">
-          <a class="button primary" href="#p"
+          <a class="button primary" routerLink="/patients"
             ><span class="desktop-label">For patients and families</span
             ><span class="mobile-label">For patients</span></a
-          ><a class="button outline" href="#pr"
+          ><a class="button outline" routerLink="/providers"
             >For providers<span class="mobile-label" aria-hidden="true">
               ›</span
             ></a
@@ -61,8 +62,10 @@ import { Reveal } from "../reveal";
           />
         </figure>
         <nav class="quick-links" aria-label="Explore patient care">
-          <a href="#platform">Appointments</a><a href="#platform">Medicines</a
-          ><a href="#platform">Tests</a><a href="#how">Follow-up</a>
+          <a routerLink="/" fragment="platform">Appointments</a
+          ><a routerLink="/" fragment="platform">Medicines</a
+          ><a routerLink="/" fragment="platform">Tests</a
+          ><a routerLink="/patients" fragment="how">Follow-up</a>
         </nav>
       </div>
     </section>
@@ -78,7 +81,7 @@ import { Reveal } from "../reveal";
         </div>
         <div class="start-options">
           @for (item of options; track item.title; let i = $index) {
-            <a [href]="item.href" reveal [revealDelay]="i * 70"
+            <a [routerLink]="item.href" reveal [revealDelay]="i * 70"
               ><h3>{{ item.title }}</h3>
               <p>{{ item.text }}</p></a
             >

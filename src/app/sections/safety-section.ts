@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, input } from "@angular/core";
 import { SAFETY } from "../content/site-content";
 import { Reveal } from "../reveal";
 @Component({
@@ -10,10 +10,14 @@ import { Reveal } from "../reveal";
     class="container section"
     aria-labelledby="safety-heading"
   >
-    <p class="eyebrow" reveal>Privacy and safety</p>
-    <h2 id="safety-heading" reveal [revealDelay]="60">
-      Clear about what A-HEALTH is, and what it is not.
-    </h2>
+    @if (intro()) {
+      <p class="eyebrow" reveal>Privacy and safety</p>
+      <h2 id="safety-heading" reveal [revealDelay]="60">
+        Clear about what A-HEALTH is, and what it is not.
+      </h2>
+    } @else {
+      <h2 id="safety-heading" class="sr-only">What to know</h2>
+    }
     <div class="safety-grid">
       @for (item of items; track item.title; let i = $index) {
         <article reveal [revealDelay]="i * 70">
@@ -64,5 +68,6 @@ import { Reveal } from "../reveal";
   ],
 })
 export class SafetySection {
+  readonly intro = input(true);
   readonly items = SAFETY;
 }

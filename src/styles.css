@@ -275,7 +275,52 @@ button {
   transform: translateY(0);
   box-shadow: none;
 }
+.text-link {
+  display: inline-block;
+  max-width: 100%;
+  padding-block: 10px;
+  color: var(--teal-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+.text-link span {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.text-link:hover {
+  text-decoration: underline;
+}
+.text-link:hover span {
+  transform: translateX(5px);
+}
+.dark .text-link {
+  color: var(--teal-bright);
+}
+/* Page-to-page transition (Chrome, Edge, Safari 18+; others switch instantly). */
+::view-transition-old(root) {
+  animation: page-out 0.22s cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(root) {
+  animation: page-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
   html {
     scroll-behavior: auto;
   }

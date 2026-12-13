@@ -3,6 +3,7 @@ import { launchBrowser } from "./browser.mjs";
 import { serve } from "./static-server.mjs";
 import { writeFile } from "node:fs/promises";
 import assert from "node:assert/strict";
+import { ROUTES } from "../src/app/content/site-content.ts";
 const axePath = process.env.AXE_PATH;
 if (!axePath)
   throw new Error(
@@ -13,13 +14,14 @@ let browser;
 const results = {};
 try {
   browser = await launchBrowser();
+  for (const route of [...ROUTES, "no-such-page"])
   for (const width of [390, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 1000 } });
-    await page.goto(`http://127.0.0.1:${server.address().port}/`, {
+    await page.goto(`http://127.0.0.1:${server.address().port}/${route}`, {
       waitUntil: "networkidle",
     });
     await page.addScriptTag({ path: axePath });
-    results[width] = await page.evaluate(async () => {
+    results[`/${route} ${width}`] = await page.evaluate(async () => {
       const r = await axe.run(document, {
         runOnly: {
           type: "tag",
@@ -39,8 +41,9 @@ try {
     await page.close();
   }
   await writeFile("review/axe-results.json", JSON.stringify(results, null, 2));
-  for (const r of Object.values(results)) assert.deepEqual(r.violations, []);
-  console.log("axe: zero violations at 390 and 1440px");
+  for (const [k, r] of Object.entries(results))
+    assert.deepEqual(r.violations.map((v) => `${k}: ${v.id}`), []);
+  console.log("axe: zero violations on every page at 390 and 1440px");
 } finally {
   await browser?.close();
   await new Promise((r) => server.close(r));
