@@ -13,8 +13,7 @@
         @case ("loading") {
           <h1 id="page-heading">{{ page.heading }}</h1>
           <p class="auth-lead" role="status">
-            <span class="spinner" aria-hidden="true"></span>Checking your
-            sign-in…
+            <span class="spinner" aria-hidden="true"></span>Getting your account ready…
           </p>
         }
 
@@ -41,7 +40,7 @@
         @default {
           <h1 id="page-heading">Sign in to {{ page.heading }}</h1>
           <p class="auth-lead">
-            For AFRONEOHEALTH staff who publish news and announcements.
+            For AFRONEOHEALTH staff only.
           </p>
           @if (notice()) {
             <p class="notice" role="status">{{ notice() }}</p>
@@ -86,7 +85,7 @@
             </button>
           </form>
           <p class="auth-note">
-            Forgot your password? Ask the site owner to reset it in Supabase.
+            Forgot your password? Contact the site admin.
           </p>
         }
       }
