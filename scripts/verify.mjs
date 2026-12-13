@@ -178,6 +178,9 @@ try {
     "/about": ["about"],
     "/faq": ["faq"],
     "/news": [],
+    "/contact": ["contact-heading"],
+    "/privacy": ["privacy-1"],
+    "/terms": ["terms-1"],
   }))
     for (const id of list) assert(ids[path].has(id), `${path} needs #${id}`);
   ok("Every page: one H1, required IDs and allowed link destinations");
@@ -416,7 +419,7 @@ try {
     "public-site/brand/favicon.ico",
     "public-site/brand/favicon-32.png",
     "public-site/brand/app-icon-180.png",
-    "public-site/brand/social-preview.png",
+    "public-site/brand/social-preview.jpg",
   ])
     assert.equal((await fetch(url + file)).status, 200);
   const sitemap = await (await fetch(url + "sitemap.xml")).text();

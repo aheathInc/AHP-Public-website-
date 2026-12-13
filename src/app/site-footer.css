@@ -317,3 +317,43 @@
 .footer-top > * {
   min-width: 0;
 }
+ul.social-links {
+  margin: 23px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.app-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.footer-contact .app-badge {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 48px;
+  padding: 6px 16px;
+  border-radius: 10px;
+  background: #061b2d;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.footer-contact .app-badge small {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+.footer-contact .app-badge:hover {
+  background: var(--navy);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.footer-bottom-inner,
+.footer-bottom-links {
+  flex-wrap: wrap;
+}
