@@ -72,7 +72,6 @@ import {
             <a class="reach-us" [href]="'mailto:' + email"
               >Reach us<span aria-hidden="true"> →</span></a
             >
-            <p class="email">{{ email }}</p>
             @if (details.location || details.hours) {
               <dl class="office">
                 @if (details.location) {
