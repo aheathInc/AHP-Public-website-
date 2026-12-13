@@ -43,6 +43,14 @@ export interface PageInfo {
 const SUFFIX = " | AFRONEOHEALTH · A-HEALTH";
 export const PAGES = {
   home: { path: "", title: TITLE_OPTIONS[0], label: "Home" },
+  platform: {
+    path: "platform",
+    title: "The A-HEALTH platform" + SUFFIX,
+    label: "Platform",
+    eyebrow: "The A-HEALTH platform",
+    heading: "One platform for the whole journey of care.",
+    lead: "See how A-HEALTH connects patients, families and healthcare professionals, from first question to follow-up.",
+  },
   patients: {
     path: "patients",
     title: "For patients and families" + SUFFIX,
@@ -115,6 +123,7 @@ export const PAGES = {
 /** Every prerendered route, in sitemap order. The 404 page is written separately. */
 export const ROUTES = [
   PAGES.home,
+  PAGES.platform,
   PAGES.patients,
   PAGES.providers,
   PAGES.safety,
@@ -125,7 +134,7 @@ export const ROUTES = [
 /** Pages that are prerendered but kept out of the sitemap and search results. */
 export const HIDDEN_ROUTES = [PAGES.newsPost.path, PAGES.admin.path];
 export const NAV: readonly { label: string; href: string; fragment?: string }[] = [
-  { label: "Platform", href: "/", fragment: "platform" },
+  { label: "Platform", href: "/platform" },
   { label: "Patients", href: "/patients" },
   { label: "Providers", href: "/providers" },
   { label: "Safety", href: "/safety" },

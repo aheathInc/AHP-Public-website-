@@ -1,6 +1,7 @@
 import { Routes } from "@angular/router";
 import { PAGES } from "./content/site-content";
 import { HomePage } from "./pages/home";
+import { PlatformPage } from "./pages/platform";
 import { PatientsPage } from "./pages/patients";
 import { ProvidersPage } from "./pages/providers";
 import { SafetyPage } from "./pages/safety";
@@ -11,6 +12,7 @@ import { NewsPage } from "./pages/news";
 
 export const routes: Routes = [
   { path: PAGES.home.path, component: HomePage, title: PAGES.home.title, pathMatch: "full" },
+  { path: PAGES.platform.path, component: PlatformPage, title: PAGES.platform.title },
   { path: PAGES.patients.path, component: PatientsPage, title: PAGES.patients.title },
   { path: PAGES.providers.path, component: ProvidersPage, title: PAGES.providers.title },
   { path: PAGES.safety.path, component: SafetyPage, title: PAGES.safety.title },

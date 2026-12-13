@@ -63,9 +63,9 @@ import { Reveal } from "../reveal";
           <figcaption>Illustrative photograph.</figcaption>
         </figure>
         <nav class="quick-links" aria-label="Explore patient care">
-          <a routerLink="/" fragment="platform">Appointments</a
-          ><a routerLink="/" fragment="platform">Medicines</a
-          ><a routerLink="/" fragment="platform">Tests</a
+          <a routerLink="/platform">Appointments</a
+          ><a routerLink="/platform">Medicines</a
+          ><a routerLink="/platform">Tests</a
           ><a routerLink="/patients" fragment="how">Follow-up</a>
         </nav>
       </div>

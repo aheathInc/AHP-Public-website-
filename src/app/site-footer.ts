@@ -37,7 +37,7 @@ import {
           <!-- Platform -->
           <nav aria-label="Platform links">
             <h2>Platform</h2>
-            <a routerLink="/" fragment="platform">Overview</a>
+            <a routerLink="/platform">Overview</a>
             <a routerLink="/patients">For patients</a>
             <a routerLink="/providers">For providers</a>
             <a routerLink="/safety">Privacy &amp; safety</a>

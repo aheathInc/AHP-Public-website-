@@ -4,6 +4,11 @@ import { Reveal } from "./reveal";
 
 const LINKS = [
   {
+    path: "/platform",
+    title: "The A-HEALTH platform",
+    text: "How one connected journey of care works.",
+  },
+  {
     path: "/patients",
     title: "For patients and families",
     text: "Understand the care journey, from first question to follow-up.",
