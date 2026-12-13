@@ -1,6 +1,7 @@
 import { Component, computed, input } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { Reveal } from "./reveal";
+import { OfficeBand } from "./office-band";
 
 const LINKS = [
   {
@@ -44,7 +45,7 @@ const LINKS = [
 @Component({
   selector: "next-steps",
   standalone: true,
-  imports: [RouterLink, Reveal],
+  imports: [RouterLink, Reveal, OfficeBand],
   template: `<section class="next container section" aria-labelledby="next-heading">
     <h2 id="next-heading" reveal>Keep exploring</h2>
     <div class="grid">
@@ -56,7 +57,10 @@ const LINKS = [
         </a>
       }
     </div>
-  </section>`,
+  </section>
+  @if (current() !== "/contact") {
+    <office-band />
+  }`,
   styles: `
     h2 {
       margin-top: 0;
