@@ -33,6 +33,11 @@ const LINKS = [
     title: "Frequently asked questions",
     text: "Quick answers about the platform and this website.",
   },
+  {
+    path: "/contact",
+    title: "Contact us",
+    text: "Email the AFRONEOHEALTH team.",
+  },
 ] as const;
 
 /** "Keep exploring" band shown at the end of each page. */

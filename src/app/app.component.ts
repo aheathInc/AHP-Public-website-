@@ -2,7 +2,7 @@ import { Component, DestroyRef, afterNextRender, inject } from "@angular/core";
 import { DOCUMENT } from "@angular/common";
 import { NavigationEnd, Router, RouterOutlet } from "@angular/router";
 import { filter } from "rxjs";
-import { PUBLIC_URL } from "./content/site-content";
+import { PAGES, PUBLIC_URL, describe } from "./content/site-content";
 import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
 
@@ -63,5 +63,12 @@ export class AppComponent {
     const title = typeof route?.title === "string" ? route.title : "";
     for (const sel of ['meta[property="og:title"]', 'meta[name="twitter:title"]'])
       this.document.querySelector(sel)?.setAttribute("content", title);
+    const description = describe(known ? path : PAGES.notFound.path);
+    for (const sel of [
+      'meta[name="description"]',
+      'meta[property="og:description"]',
+      'meta[name="twitter:description"]',
+    ])
+      this.document.querySelector(sel)?.setAttribute("content", description);
   }
 }

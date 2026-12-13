@@ -25,13 +25,13 @@ await writeFile(
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="${escape(DESCRIPTION)}">
 <link rel="canonical" href="${PUBLIC_URL}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="AFRONEOHEALTH · A-HEALTH">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_GB"><meta property="og:site_name" content="AFRONEOHEALTH · A-HEALTH">
 <meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(DESCRIPTION)}">
-<meta property="og:url" content="${PUBLIC_URL}"><meta property="og:image" content="${new URL(`${ASSETS}brand/social-preview.png`, PUBLIC_URL).href}">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="${PUBLIC_URL}"><meta property="og:image" content="${new URL(`${ASSETS}brand/social-preview.jpg`, PUBLIC_URL).href}">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A-HEALTH, a platform by AFRONEOHEALTH">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(title)}">
-<meta name="twitter:description" content="${escape(DESCRIPTION)}"><meta name="twitter:image" content="${new URL(`${ASSETS}brand/social-preview.png`, PUBLIC_URL).href}">
+<meta name="twitter:description" content="${escape(DESCRIPTION)}"><meta name="twitter:image" content="${new URL(`${ASSETS}brand/social-preview.jpg`, PUBLIC_URL).href}">
 <meta name="twitter:image:alt" content="A-HEALTH, a platform by AFRONEOHEALTH">
 <meta name="theme-color" content="#0B2642">
 <link rel="icon" href="${ASSETS}brand/favicon.ico" sizes="any">

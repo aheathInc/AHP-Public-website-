@@ -11,6 +11,8 @@ import {
   VISION,
   ROUTES,
   HIDDEN_ROUTES,
+  PAGES,
+  describe,
 } from "../src/app/content/site-content.ts";
 const root = "dist/public-web/browser";
 await mkdir(`${root}/public-site`, { recursive: true });
@@ -69,6 +71,10 @@ try {
       .replace(
         /(<meta name="twitter:title" content=")[^"]*/,
         `$1${escape(head.title)}`,
+      )
+      .replace(
+        /(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*/g,
+        `$1${escape(describe(route === "__not-found__" ? PAGES.notFound.path : route))}`,
       );
     const notFound = route === "__not-found__";
     if (notFound || HIDDEN_ROUTES.includes(route))
