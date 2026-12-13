@@ -171,6 +171,7 @@ try {
   }
   for (const [path, list] of Object.entries({
     "/": ["start", "platform", "p", "pr", "about", "staff"],
+    "/platform": ["platform", "how"],
     "/patients": ["how", "p"],
     "/providers": ["pr", "platform"],
     "/safety": ["safety"],
