@@ -28,20 +28,23 @@ import {
               Connecting patients and healthcare providers through
               accessible, secure and reliable digital healthcare.
             </p>
-            @if (social.length) {
-              <ul class="social-links" aria-label="AFRONEOHEALTH on social media">
-                @for (s of social; track s.label) {
-                  <li>
+            <ul class="social-links" aria-label="AFRONEOHEALTH on social media">
+              @for (s of social; track s.label) {
+                <li>
+                  @if (s.href) {
                     <a [href]="s.href" target="_blank" rel="noopener noreferrer">
-                      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-                        <path [attr.d]="s.icon" fill="currentColor" />
-                      </svg>
+                      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path [attr.d]="s.icon" /></svg>
                       <span class="sr-only">{{ s.label }} (opens in a new tab)</span>
                     </a>
-                  </li>
-                }
-              </ul>
-            }
+                  } @else {
+                    <span class="soon" [title]="s.label + ': coming soon'">
+                      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path [attr.d]="s.icon" /></svg>
+                      <span class="sr-only">{{ s.label }}, coming soon</span>
+                    </span>
+                  }
+                </li>
+              }
+            </ul>
           </div>
 
           <nav aria-label="Quick links">
@@ -69,16 +72,22 @@ import {
               >Reach us<span aria-hidden="true"> →</span></a
             >
             <p class="email">{{ email }}</p>
-            @if (apps.length) {
-              <div class="app-badges">
-                @for (a of apps; track a.store) {
+            <div class="app-badges">
+              @for (a of apps; track a.store) {
+                @if (a.href) {
                   <a class="app-badge" [href]="a.href" target="_blank" rel="noopener noreferrer">
-                    <small>{{ a.label }}</small> {{ a.store }}
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path [attr.d]="a.icon" /></svg>
+                    <span><small>{{ a.label }}</small>{{ a.store }}</span>
                     <span class="sr-only">(opens in a new tab)</span>
                   </a>
+                } @else {
+                  <span class="app-badge soon" [title]="a.store + ': coming soon'">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path [attr.d]="a.icon" /></svg>
+                    <span><small>Coming soon to</small>{{ a.store }}</span>
+                  </span>
                 }
-              </div>
-            }
+              }
+            </div>
           </div>
         </div>
       </div>
@@ -102,7 +111,7 @@ export class SiteFooter {
   readonly staffLogin = STAFF_LOGIN;
   readonly email = CONTACT_EMAIL;
   readonly year = new Date().getFullYear();
-  /** Only profiles and stores whose links have been filled in are shown. */
-  readonly social = SOCIAL_LINKS.filter((s) => s.href);
-  readonly apps = APP_LINKS.filter((a) => a.href);
+  /** Entries without a URL yet render as "coming soon" instead of links. */
+  readonly social = SOCIAL_LINKS;
+  readonly apps = APP_LINKS;
 }
