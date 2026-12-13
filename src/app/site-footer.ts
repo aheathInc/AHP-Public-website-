@@ -4,7 +4,6 @@ import { RouterLink } from "@angular/router";
 import {
   APP_LINKS,
   ASSETS,
-  CONTACT_DETAILS,
   CONTACT_EMAIL,
   SOCIAL_LINKS,
   STAFF_LOGIN,
@@ -72,16 +71,6 @@ import {
             <a class="reach-us" [href]="'mailto:' + email"
               >Reach us<span aria-hidden="true"> →</span></a
             >
-            @if (details.location || details.hours) {
-              <dl class="office">
-                @if (details.location) {
-                  <div><dt>Office</dt><dd>{{ details.location }}</dd></div>
-                }
-                @if (details.hours) {
-                  <div><dt>Hours</dt><dd>{{ details.hours }}</dd></div>
-                }
-              </dl>
-            }
             <div class="app-badges">
               @for (a of apps; track a.store) {
                 @if (a.href) {
@@ -120,7 +109,6 @@ export class SiteFooter {
   readonly assets = ASSETS;
   readonly staffLogin = STAFF_LOGIN;
   readonly email = CONTACT_EMAIL;
-  readonly details = CONTACT_DETAILS;
   readonly year = new Date().getFullYear();
   /** Entries without a URL yet render as "coming soon" instead of links. */
   readonly social = SOCIAL_LINKS;

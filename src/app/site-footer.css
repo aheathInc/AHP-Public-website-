@@ -384,23 +384,3 @@ ul.social-links {
 .footer-bottom-links {
   flex-wrap: wrap;
 }
-.footer-contact .office {
-  display: grid;
-  gap: 6px;
-  margin: 18px 0 0;
-  font-size: 14px;
-  line-height: 1.6;
-}
-.footer-contact .office dt {
-  display: inline;
-  font-weight: 700;
-  color: var(--navy);
-}
-.footer-contact .office dt::after {
-  content: ": ";
-}
-.footer-contact .office dd {
-  display: inline;
-  margin: 0;
-  color: var(--ink-soft);
-}
