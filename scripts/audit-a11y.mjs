@@ -3,7 +3,7 @@ import { launchBrowser } from "./browser.mjs";
 import { serve } from "./static-server.mjs";
 import { writeFile } from "node:fs/promises";
 import assert from "node:assert/strict";
-import { ROUTES } from "../src/app/content/site-content.ts";
+import { ROUTES, HIDDEN_ROUTES } from "../src/app/content/site-content.ts";
 const axePath = process.env.AXE_PATH;
 if (!axePath)
   throw new Error(
@@ -14,7 +14,7 @@ let browser;
 const results = {};
 try {
   browser = await launchBrowser();
-  for (const route of [...ROUTES, "no-such-page"])
+  for (const route of [...ROUTES, ...HIDDEN_ROUTES, "no-such-page"])
   for (const width of [390, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 1000 } });
     await page.goto(`http://127.0.0.1:${server.address().port}/${route}`, {

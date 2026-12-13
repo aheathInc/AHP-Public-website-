@@ -81,6 +81,57 @@
     "incomplete": [],
     "passes": 42
   },
+  "/news 390": {
+    "version": "4.14.1",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ],
+    "passes": 38
+  },
+  "/news 1440": {
+    "version": "4.14.1",
+    "violations": [],
+    "incomplete": [],
+    "passes": 40
+  },
+  "/news/post 390": {
+    "version": "4.14.1",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ],
+    "passes": 37
+  },
+  "/news/post 1440": {
+    "version": "4.14.1",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ],
+    "passes": 39
+  },
+  "/admin 390": {
+    "version": "4.14.1",
+    "violations": [],
+    "incomplete": [],
+    "passes": 35
+  },
+  "/admin 1440": {
+    "version": "4.14.1",
+    "violations": [],
+    "incomplete": [],
+    "passes": 37
+  },
   "/no-such-page 390": {
     "version": "4.14.1",
     "violations": [],

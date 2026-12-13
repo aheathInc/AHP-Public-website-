@@ -8,6 +8,7 @@ import {
 import { PreventionSection } from "../sections/prevention-section";
 import { ProviderSection } from "../sections/provider-section";
 import { AboutSection } from "../sections/about-section";
+import { LatestNews } from "../news/latest-news";
 
 @Component({
   selector: "home-page",
@@ -20,9 +21,10 @@ import { AboutSection } from "../sections/about-section";
     PreventionSection,
     ProviderSection,
     AboutSection,
+    LatestNews,
   ],
   template: `<hero-section /><founder-statement /><platform-section
     /><patient-intro [link]="true" /><provider-section [link]="true"
-    /><prevention-section /><about-section [link]="true" />`,
+    /><prevention-section /><about-section [link]="true" /><latest-news />`,
 })
 export class HomePage {}

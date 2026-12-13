@@ -10,6 +10,7 @@ import {
   MISSION,
   VISION,
   ROUTES,
+  HIDDEN_ROUTES,
 } from "../src/app/content/site-content.ts";
 const root = "dist/public-web/browser";
 await mkdir(`${root}/public-site`, { recursive: true });
@@ -32,8 +33,10 @@ let browser;
 const outputs = [];
 try {
   browser = await launchBrowser();
-  for (const route of [...ROUTES, "__not-found__"]) {
+  for (const route of [...ROUTES, ...HIDDEN_ROUTES, "__not-found__"]) {
     const page = await browser.newPage();
+    // Pages that show live news render their loading state, never a stale copy.
+    await page.addInitScript(() => (window.__PRERENDER__ = true));
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(base + route, { waitUntil: "networkidle" });
@@ -68,7 +71,7 @@ try {
         `$1${escape(head.title)}`,
       );
     const notFound = route === "__not-found__";
-    if (notFound)
+    if (notFound || HIDDEN_ROUTES.includes(route))
       html = html
         .replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">')
         .replace(/<meta property="og:url"[^>]*>/, "");

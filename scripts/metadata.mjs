@@ -44,7 +44,7 @@ await writeFile(
 );
 await writeFile(
   "public/robots.txt",
-  `User-agent: *\nAllow: /\nSitemap: ${new URL("sitemap.xml", PUBLIC_URL).href}\n`,
+  `User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: ${new URL("sitemap.xml", PUBLIC_URL).href}\n`,
 );
 await writeFile(
   "public/sitemap.xml",

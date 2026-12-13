@@ -7,6 +7,7 @@ import { SafetyPage } from "./pages/safety";
 import { AboutPage } from "./pages/about";
 import { FaqPage } from "./pages/faq";
 import { NotFoundPage } from "./pages/not-found";
+import { NewsPage } from "./pages/news";
 
 export const routes: Routes = [
   { path: PAGES.home.path, component: HomePage, title: PAGES.home.title, pathMatch: "full" },
@@ -15,5 +16,16 @@ export const routes: Routes = [
   { path: PAGES.safety.path, component: SafetyPage, title: PAGES.safety.title },
   { path: PAGES.about.path, component: AboutPage, title: PAGES.about.title },
   { path: PAGES.faq.path, component: FaqPage, title: PAGES.faq.title },
+  { path: PAGES.news.path, component: NewsPage, title: PAGES.news.title },
+  {
+    path: PAGES.newsPost.path,
+    loadComponent: () => import("./pages/news-post").then((m) => m.NewsPostPage),
+    title: PAGES.newsPost.title,
+  },
+  {
+    path: PAGES.admin.path,
+    loadComponent: () => import("./pages/admin").then((m) => m.AdminPage),
+    title: PAGES.admin.title,
+  },
   { path: "**", component: NotFoundPage, title: PAGES.notFound.title },
 ];

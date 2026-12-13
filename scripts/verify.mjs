@@ -15,6 +15,7 @@ import {
   PAGES,
 } from "../src/app/content/site-content.ts";
 import { FOUNDER } from "../src/app/content/founder.ts";
+import { NEWS_BACKEND } from "../src/app/content/news-config.ts";
 const root = "dist/public-web/browser";
 const approvedHashes = JSON.parse(
   await readFile("review/approved-copy-sha256.json", "utf8"),
@@ -87,7 +88,18 @@ try {
   page.on("response", (r) => {
     if (r.status() >= 400) result.failures.push(`${r.status()} ${r.url()}`);
   });
+  // The configured news backend is the one allowed outside request; tests answer it locally.
+  if (NEWS_BACKEND.url)
+    await page.route(NEWS_BACKEND.url + "/**", (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        headers: { "access-control-allow-origin": "*" },
+        body: "[]",
+      }),
+    );
   page.on("request", (r) => {
+    if (NEWS_BACKEND.url && r.url().startsWith(NEWS_BACKEND.url + "/")) return;
     if (!r.url().startsWith(url) && !r.url().startsWith("data:"))
       result.externalRequests.push(r.url());
   });
@@ -162,6 +174,7 @@ try {
     "/safety": ["safety"],
     "/about": ["about"],
     "/faq": ["faq"],
+    "/news": [],
   }))
     for (const id of list) assert(ids[path].has(id), `${path} needs #${id}`);
   ok("Every page: one H1, required IDs and allowed link destinations");
@@ -412,6 +425,60 @@ try {
   assert.equal(missing.status, 404);
   assert((await missing.text()).includes(PAGES.notFound.heading));
   ok("Robots, sitemap, every page, 404 page and SEO image/favicon assets served");
+  // News: prerendered pages never contain live posts; the browser loads them.
+  assert(pages.news.includes('aria-busy="true"') || pages.news.includes("No news yet"));
+  for (const hidden of ["admin", "news/post"])
+    assert(
+      (await (await fetch(url + hidden)).text()).includes(
+        'name="robots" content="noindex"',
+      ),
+      `/${hidden} must be noindex`,
+    );
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+    const fixture = [
+      {
+        id: "1",
+        slug: "test-announcement",
+        kind: "announcement",
+        title: "Test announcement",
+        summary: "Summary text.",
+        body: "First paragraph.\n\n## Heading\n\n- One\n- Two",
+        cover_url: null,
+        cover_alt: "",
+        published: true,
+        published_at: "2026-12-10T09:00:00Z",
+        created_at: "2026-12-10T09:00:00Z",
+        updated_at: "2026-12-10T09:00:00Z",
+      },
+    ];
+    if (NEWS_BACKEND.url)
+      await ctx.route(NEWS_BACKEND.url + "/**", (route) => {
+        const u = new URL(route.request().url());
+        const slug = u.searchParams.get("slug");
+        return route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          headers: { "access-control-allow-origin": "*" },
+          body: JSON.stringify(
+            slug ? fixture.filter((p) => "eq." + p.slug === slug) : fixture,
+          ),
+        });
+      });
+    const news = await ctx.newPage();
+    await news.goto(url + "news", { waitUntil: "networkidle" });
+    if (NEWS_BACKEND.url) {
+      await news.getByRole("link", { name: "Test announcement" }).click();
+      await news.waitForURL(/news\/post\?slug=test-announcement/);
+      await news.locator("h1", { hasText: "Test announcement" }).waitFor();
+      assert.equal((await news.locator("post-body h2").textContent()).trim(), "Heading");
+      ok("News list and article render posts from the news backend (mocked)");
+    } else {
+      await news.getByText("No news yet").waitFor();
+      ok("News page shows its empty state while no backend is configured");
+    }
+    await ctx.close();
+  }
   const L = (hex) => {
     const c = hex
       .match(/\w\w/g)

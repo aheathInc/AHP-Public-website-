@@ -81,6 +81,26 @@ export const PAGES = {
     heading: "Frequently asked questions.",
     lead: "Answers to common questions about A-HEALTH and this website.",
   },
+  news: {
+    path: "news",
+    title: "News and announcements" + SUFFIX,
+    label: "News",
+    eyebrow: "Newsroom",
+    heading: "News and announcements.",
+    lead: "Updates from AFRONEOHEALTH and the A-HEALTH platform.",
+  },
+  newsPost: {
+    path: "news/post",
+    title: "News" + SUFFIX,
+    label: "Article",
+  },
+  admin: {
+    path: "admin",
+    title: "Admin" + SUFFIX,
+    label: "Admin",
+    eyebrow: "Staff only",
+    heading: "News admin",
+  },
   notFound: {
     path: "404",
     title: "Page not found" + SUFFIX,
@@ -98,13 +118,17 @@ export const ROUTES = [
   PAGES.safety,
   PAGES.about,
   PAGES.faq,
+  PAGES.news,
 ].map((p) => p.path);
+/** Pages that are prerendered but kept out of the sitemap and search results. */
+export const HIDDEN_ROUTES = [PAGES.newsPost.path, PAGES.admin.path];
 export const NAV = [
   { label: "Patients", href: "/patients" },
   { label: "Providers", href: "/providers" },
   { label: "Safety", href: "/safety" },
   { label: "About", href: "/about" },
   { label: "FAQs", href: "/faq" },
+  { label: "News", href: "/news" },
 ] as const;
 export const JOURNEY = [
   "Access to care",
