@@ -51,6 +51,8 @@ export class NewsService {
         Authorization: `Bearer ${NEWS_BACKEND.anonKey}`,
       },
     });
+    // 404: the news tables haven't been created yet (supabase/schema.sql), so there is no news.
+    if (res.status === 404) return [] as T;
     if (!res.ok) throw new Error(`News request failed (${res.status})`);
     return res.json();
   }

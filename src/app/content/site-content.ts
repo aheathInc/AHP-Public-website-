@@ -122,14 +122,14 @@ export const ROUTES = [
 ].map((p) => p.path);
 /** Pages that are prerendered but kept out of the sitemap and search results. */
 export const HIDDEN_ROUTES = [PAGES.newsPost.path, PAGES.admin.path];
-export const NAV = [
+export const NAV: readonly { label: string; href: string; fragment?: string }[] = [
+  { label: "Platform", href: "/", fragment: "platform" },
   { label: "Patients", href: "/patients" },
   { label: "Providers", href: "/providers" },
   { label: "Safety", href: "/safety" },
   { label: "About", href: "/about" },
-  { label: "FAQs", href: "/faq" },
   { label: "News", href: "/news" },
-] as const;
+];
 export const JOURNEY = [
   "Access to care",
   "Consultation",

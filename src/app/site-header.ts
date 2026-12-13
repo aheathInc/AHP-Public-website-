@@ -33,11 +33,12 @@ import { ASSETS, NAV, STAFF_LOGIN } from "./content/site-content";
           ></a
         >
         <nav class="desktop-nav" aria-label="Main navigation">
-          @for (item of nav; track item.href) {
+          @for (item of nav; track item.label) {
             <a
               [routerLink]="item.href"
-              routerLinkActive="active"
-              ariaCurrentWhenActive="page"
+              [fragment]="item.fragment"
+              [routerLinkActive]="item.fragment ? '' : 'active'"
+              [ariaCurrentWhenActive]="item.fragment ? undefined : 'page'"
               >{{ item.label }}</a
             >
           }
@@ -104,11 +105,12 @@ import { ASSETS, NAV, STAFF_LOGIN } from "./content/site-content";
           (click)="closeMenu()"
           >Home</a
         >
-        @for (item of nav; track item.href) {
+        @for (item of nav; track item.label) {
           <a
             [routerLink]="item.href"
-            routerLinkActive="active"
-            ariaCurrentWhenActive="page"
+            [fragment]="item.fragment"
+            [routerLinkActive]="item.fragment ? '' : 'active'"
+            [ariaCurrentWhenActive]="item.fragment ? undefined : 'page'"
             (click)="closeMenu()"
             >{{ item.label }}</a
           >

@@ -14,7 +14,7 @@
     "All rendered images load",
     "Static public copy readable with JavaScript disabled on every page",
     "Robots, sitemap, every page, 404 page and SEO image/favicon assets served",
-    "News page shows its empty state while no backend is configured",
+    "News list and article render posts from the news backend (mocked)",
     "Text contrast pairs >= 4.5:1",
     "No browser errors/warnings, failed or third-party requests"
   ],
