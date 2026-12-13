@@ -1,15 +1,111 @@
+@if (gate()) {
+  <section class="auth" aria-labelledby="page-heading">
+    <div class="auth-card">
+      <img
+        class="auth-logo"
+        [src]="assets + 'brand/symbol_full_colour.svg'"
+        alt=""
+        width="56"
+        height="56"
+      />
+      <p class="auth-eyebrow">{{ page.eyebrow }}</p>
+      @switch (view()) {
+        @case ("loading") {
+          <h1 id="page-heading">{{ page.heading }}</h1>
+          <p class="auth-lead" role="status">
+            <span class="spinner" aria-hidden="true"></span>Checking your
+            sign-in…
+          </p>
+        }
+
+        @case ("off") {
+          <h1 id="page-heading">News isn’t connected yet</h1>
+          <p class="auth-lead">
+            Add the Supabase project URL and anon key to
+            <code>src/app/content/news-config.ts</code>, then rebuild the site.
+            Setup steps are in <code>supabase/README.md</code>.
+          </p>
+        }
+
+        @case ("not-admin") {
+          <h1 id="page-heading">This account can’t publish</h1>
+          <p class="auth-lead">
+            You’re signed in as <strong>{{ email() }}</strong>, but this
+            account isn’t on the admin list. Ask the site owner to add you.
+          </p>
+          <button type="button" class="secondary-btn wide" (click)="signOut()">
+            Sign out
+          </button>
+        }
+
+        @default {
+          <h1 id="page-heading">Sign in to {{ page.heading }}</h1>
+          <p class="auth-lead">
+            For AFRONEOHEALTH staff who publish news and announcements.
+          </p>
+          @if (notice()) {
+            <p class="notice" role="status">{{ notice() }}</p>
+          }
+          @if (error()) {
+            <p class="error" role="alert">{{ error() }}</p>
+          }
+          <form class="login" (ngSubmit)="signIn()">
+            <label for="login-email">Email</label>
+            <input
+              id="login-email"
+              name="email"
+              type="email"
+              autocomplete="username"
+              placeholder="name@afroneohealth.com"
+              required
+              [(ngModel)]="loginEmail"
+            />
+            <label for="login-password">Password</label>
+            <div class="password">
+              <input
+                id="login-password"
+                name="password"
+                [type]="showPassword() ? 'text' : 'password'"
+                autocomplete="current-password"
+                required
+                [(ngModel)]="loginPassword"
+              />
+              <button
+                type="button"
+                class="toggle-pw"
+                [attr.aria-pressed]="showPassword()"
+                (click)="showPassword.set(!showPassword())"
+              >
+                {{ showPassword() ? "Hide" : "Show" }}<span class="sr-only">
+                  password</span
+                >
+              </button>
+            </div>
+            <button class="primary-btn wide" type="submit" [disabled]="busy()">
+              {{ busy() ? "Signing in…" : "Sign in" }}
+            </button>
+          </form>
+          <p class="auth-note">
+            Forgot your password? Ask the site owner to reset it in Supabase.
+          </p>
+        }
+      }
+    </div>
+    <a class="auth-back" routerLink="/"
+      ><span aria-hidden="true">← </span>Back to the website</a
+    >
+  </section>
+} @else {
 <section class="admin-hero dark" aria-labelledby="page-heading">
   <div class="container bar">
     <div>
       <p class="eyebrow">{{ page.eyebrow }}</p>
       <h1 id="page-heading">{{ page.heading }}</h1>
     </div>
-    @if (view() === "list" || view() === "edit") {
       <div class="who">
         <span>Signed in as {{ email() }}</span>
         <button type="button" class="ghost" (click)="signOut()">Sign out</button>
       </div>
-    }
   </div>
 </section>
 
@@ -22,62 +118,6 @@
   }
 
   @switch (view()) {
-    @case ("loading") {
-      <p class="muted">Loading…</p>
-    }
-
-    @case ("off") {
-      <div class="panel">
-        <h2>News isn’t connected yet</h2>
-        <p>
-          Add the Supabase project URL and anon key to
-          <code>src/app/content/news-config.ts</code>, then rebuild the site.
-          Setup steps are in <code>supabase/README.md</code>.
-        </p>
-      </div>
-    }
-
-    @case ("signed-out") {
-      <form class="panel login" (ngSubmit)="signIn()">
-        <h2>Sign in</h2>
-        <p class="muted">For AFRONEOHEALTH staff who publish news.</p>
-        <label for="login-email">Email</label>
-        <input
-          id="login-email"
-          name="email"
-          type="email"
-          autocomplete="username"
-          required
-          [(ngModel)]="loginEmail"
-        />
-        <label for="login-password">Password</label>
-        <input
-          id="login-password"
-          name="password"
-          type="password"
-          autocomplete="current-password"
-          required
-          [(ngModel)]="loginPassword"
-        />
-        <button class="primary-btn" type="submit" [disabled]="busy()">
-          {{ busy() ? "Signing in…" : "Sign in" }}
-        </button>
-      </form>
-    }
-
-    @case ("not-admin") {
-      <div class="panel">
-        <h2>This account can’t publish</h2>
-        <p>
-          You’re signed in as {{ email() }}, but this account isn’t on the
-          admin list. Ask the site owner to add you.
-        </p>
-        <button type="button" class="secondary-btn" (click)="signOut()">
-          Sign out
-        </button>
-      </div>
-    }
-
     @case ("list") {
       <div class="list-head">
         <div>
@@ -308,3 +348,4 @@
     }
   }
 </div>
+}
