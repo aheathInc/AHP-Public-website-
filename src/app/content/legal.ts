@@ -30,6 +30,7 @@ export const PRIVACY: readonly LegalSection[] = [
     paragraphs: [
       "Like most websites, our hosting provider automatically processes basic technical information so the site can be delivered securely. This can include your IP address, browser type, the pages you request and the time of your visit. It is used to run, secure and troubleshoot the website.",
       "News and announcements are loaded from our content database. When you open a page with news, your browser connects to that service, which receives the same kind of technical information.",
+      "Our office map is provided by Google Maps. It loads only if you choose to show it, and Google then receives technical information from your browser under its own privacy policy.",
     ],
   },
   {

@@ -1,18 +1,18 @@
 import { Component } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import {
-  CONTACT_DETAILS,
   CONTACT_EMAIL,
   PAGES,
 } from "../content/site-content";
 import { PageHero } from "../page-hero";
 import { NextSteps } from "../next-steps";
 import { Reveal } from "../reveal";
+import { OfficeBand } from "../office-band";
 
 @Component({
   selector: "contact-page",
   standalone: true,
-  imports: [PageHero, NextSteps, Reveal, RouterLink],
+  imports: [PageHero, NextSteps, Reveal, RouterLink, OfficeBand],
   template: `<page-hero [page]="page" />
     <section class="container section contact" aria-labelledby="contact-heading">
       <h2 id="contact-heading" class="sr-only">Contact details</h2>
@@ -23,18 +23,6 @@ import { Reveal } from "../reveal";
           <a class="button" [href]="'mailto:' + email">Reach us<span aria-hidden="true"> →</span></a>
           <p class="value">{{ email }}</p>
         </article>
-        @if (details.location) {
-          <article class="card" reveal [revealDelay]="80">
-            <h3>Location</h3>
-            <p class="value">{{ details.location }}</p>
-          </article>
-        }
-        @if (details.hours) {
-          <article class="card" reveal [revealDelay]="160">
-            <h3>Office hours</h3>
-            <p class="value">{{ details.hours }}</p>
-          </article>
-        }
       </div>
       <aside class="notice" reveal aria-label="Important">
         <h3>Medical emergencies</h3>
@@ -50,6 +38,7 @@ import { Reveal } from "../reveal";
         from the link in the footer.
       </p>
     </section>
+    <office-band />
     <next-steps current="/contact" />`,
   styles: `
     .cards {
@@ -135,5 +124,4 @@ import { Reveal } from "../reveal";
 export class ContactPage {
   readonly page = PAGES.contact;
   readonly email = CONTACT_EMAIL;
-  readonly details = CONTACT_DETAILS;
 }
