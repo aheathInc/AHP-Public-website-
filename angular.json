@@ -35,7 +35,17 @@
             ],
             "outputPath": "dist/public-web",
             "deployUrl": "/public-site/",
-            "outputHashing": "all"
+            "outputHashing": "all",
+            "optimization": {
+              "scripts": true,
+              "styles": {
+                "minify": true,
+                "inlineCritical": false
+              },
+              "fonts": {
+                "inline": false
+              }
+            }
           }
         },
         "serve": {

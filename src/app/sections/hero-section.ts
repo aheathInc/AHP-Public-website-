@@ -54,12 +54,13 @@ import { Reveal } from "../reveal";
         </div>
         <figure class="hero-photo">
           <img
-            [src]="assets + 'images/heronew.webp'"
+            [src]="assets + 'images/care.webp'"
             alt="Healthcare professional using a phone, illustrating digital care"
             width="1200"
             height="800"
             fetchpriority="high"
           />
+          <figcaption>Illustrative photograph.</figcaption>
         </figure>
         <nav class="quick-links" aria-label="Explore patient care">
           <a routerLink="/" fragment="platform">Appointments</a

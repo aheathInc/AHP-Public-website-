@@ -2,14 +2,24 @@
   "/ 390": {
     "version": "4.14.1",
     "violations": [],
-    "incomplete": [],
-    "passes": 37
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ],
+    "passes": 35
   },
   "/ 1440": {
     "version": "4.14.1",
     "violations": [],
-    "incomplete": [],
-    "passes": 41
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ],
+    "passes": 39
   },
   "/patients 390": {
     "version": "4.14.1",
@@ -76,6 +86,57 @@
     "passes": 39
   },
   "/faq 1440": {
+    "version": "4.14.1",
+    "violations": [],
+    "incomplete": [],
+    "passes": 42
+  },
+  "/news 390": {
+    "version": "4.14.1",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ],
+    "passes": 38
+  },
+  "/news 1440": {
+    "version": "4.14.1",
+    "violations": [],
+    "incomplete": [],
+    "passes": 40
+  },
+  "/news/post 390": {
+    "version": "4.14.1",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ],
+    "passes": 37
+  },
+  "/news/post 1440": {
+    "version": "4.14.1",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ],
+    "passes": 39
+  },
+  "/admin 390": {
+    "version": "4.14.1",
+    "violations": [],
+    "incomplete": [],
+    "passes": 39
+  },
+  "/admin 1440": {
     "version": "4.14.1",
     "violations": [],
     "incomplete": [],
