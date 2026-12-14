@@ -1,15 +1,21 @@
-import { Component, signal } from "@angular/core";
+import { Component, OnInit, input, signal } from "@angular/core";
 import { ASSETS } from "../content/site-content";
 import { FOUNDER } from "../content/founder";
+import { Reveal } from "../reveal";
+import { Parallax } from "../parallax";
 @Component({
   selector: "founder-statement",
   standalone: true,
+  imports: [Reveal, Parallax],
   template: `<section
     class="container section founder"
     aria-labelledby="founder-heading"
   >
     <img
       class="founder-photo"
+      reveal
+      parallax
+      [parallax]="0.05"
       [src]="assets + founder.photo"
       [alt]="founder.name"
       width="976"
@@ -17,7 +23,7 @@ import { FOUNDER } from "../content/founder";
       loading="lazy"
       decoding="async"
     />
-    <div>
+    <div reveal [revealDelay]="120">
       <p class="eyebrow">Founder’s message</p>
       <h2 id="founder-heading">Welcome to A-HEALTH.</h2>
       <h3>{{ founder.name }}</h3>
@@ -43,9 +49,14 @@ import { FOUNDER } from "../content/founder";
   </section>`,
   styleUrl: "./founder-statement.css",
 })
-export class FounderStatement {
+export class FounderStatement implements OnInit {
+  /** Show the full statement from the start (used on the About page). */
+  readonly open = input(false);
   readonly founder = FOUNDER;
   readonly assets = ASSETS;
   readonly fullStatement = FOUNDER.originalText.slice(5, -2);
   readonly expanded = signal(false);
+  ngOnInit() {
+    this.expanded.set(this.open());
+  }
 }

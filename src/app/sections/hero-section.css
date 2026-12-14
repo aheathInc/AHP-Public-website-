@@ -1,6 +1,27 @@
 .hero {
   padding: 76px 0 150px;
 }
+.motion-ready .hero-copy > *,
+.motion-ready .intro,
+.motion-ready .actions,
+.motion-ready .hero-photo {
+  animation: hero-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.intro {
+  animation-delay: 0.15s;
+}
+.actions {
+  animation-delay: 0.3s;
+}
+.hero-photo {
+  animation-delay: 0.2s;
+}
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
 .hero-grid {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
@@ -21,6 +42,34 @@
   font-weight: 800;
   margin: 0 0 28px;
   max-width: 550px;
+}
+.rotator {
+  display: inline-grid;
+  overflow: hidden;
+}
+.rotator-word {
+  grid-area: 1 / 1;
+  color: var(--teal-bright);
+  opacity: 0;
+  transform: translateY(0.5em) rotateX(90deg);
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: 0s;
+}
+.rotator-word.current {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.25s;
+}
+.rotator::after {
+  content: ".";
+  grid-area: 1 / 1;
+  color: var(--teal-bright);
+  visibility: hidden;
+}
+.rotator-word::after {
+  content: ".";
 }
 .intro {
   grid-column: 1;
@@ -175,9 +224,15 @@
     margin: 0 auto 20px;
     max-width: 600px;
   }
-  .hero h1 span {
+  .hero h1 .rotator {
     color: var(--teal);
-    display: block;
+    justify-items: center;
+  }
+  .hero h1 .rotator-word {
+    color: var(--teal);
+  }
+  .hero h1 .rotator::after {
+    color: var(--teal);
   }
   .mobile-intro {
     font-size: 19px;
@@ -286,6 +341,15 @@
 @media (max-width: 359px) {
   .start-options {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rotator-word {
+    transition: none;
+  }
+  .rotator-word:not(.current) {
+    display: none;
   }
 }
 

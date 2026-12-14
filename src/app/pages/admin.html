@@ -1,0 +1,350 @@
+@if (gate()) {
+  <section class="auth" aria-labelledby="page-heading">
+    <div class="auth-card">
+      <img
+        class="auth-logo"
+        [src]="assets + 'brand/symbol_full_colour.svg'"
+        alt=""
+        width="56"
+        height="56"
+      />
+      <p class="auth-eyebrow">{{ page.eyebrow }}</p>
+      @switch (view()) {
+        @case ("loading") {
+          <h1 id="page-heading">{{ page.heading }}</h1>
+          <p class="auth-lead" role="status">
+            <span class="spinner" aria-hidden="true"></span>Getting your account ready…
+          </p>
+        }
+
+        @case ("off") {
+          <h1 id="page-heading">News isn’t connected yet</h1>
+          <p class="auth-lead">
+            Add the Supabase project URL and anon key to
+            <code>src/app/content/news-config.ts</code>, then rebuild the site.
+            Setup steps are in <code>supabase/README.md</code>.
+          </p>
+        }
+
+        @case ("not-admin") {
+          <h1 id="page-heading">This account can’t publish</h1>
+          <p class="auth-lead">
+            You’re signed in as <strong>{{ email() }}</strong>, but this
+            account isn’t on the admin list. Ask the site owner to add you.
+          </p>
+          <button type="button" class="secondary-btn wide" (click)="signOut()">
+            Sign out
+          </button>
+        }
+
+        @default {
+          <h1 id="page-heading">Sign in to {{ page.heading }}</h1>
+          <p class="auth-lead">
+            For AFRONEOHEALTH staff only.
+          </p>
+          @if (notice()) {
+            <p class="notice" role="status">{{ notice() }}</p>
+          }
+          @if (error()) {
+            <p class="error" role="alert">{{ error() }}</p>
+          }
+          <form class="login" (ngSubmit)="signIn()">
+            <label for="login-email">Email</label>
+            <input
+              id="login-email"
+              name="email"
+              type="email"
+              autocomplete="username"
+              placeholder="name@afroneohealth.com"
+              required
+              [(ngModel)]="loginEmail"
+            />
+            <label for="login-password">Password</label>
+            <div class="password">
+              <input
+                id="login-password"
+                name="password"
+                [type]="showPassword() ? 'text' : 'password'"
+                autocomplete="current-password"
+                required
+                [(ngModel)]="loginPassword"
+              />
+              <button
+                type="button"
+                class="toggle-pw"
+                [attr.aria-pressed]="showPassword()"
+                (click)="showPassword.set(!showPassword())"
+              >
+                {{ showPassword() ? "Hide" : "Show" }}<span class="sr-only">
+                  password</span
+                >
+              </button>
+            </div>
+            <button class="primary-btn wide" type="submit" [disabled]="busy()">
+              {{ busy() ? "Signing in…" : "Sign in" }}
+            </button>
+          </form>
+          <p class="auth-note">
+            Forgot your password? Contact the site admin.
+          </p>
+        }
+      }
+    </div>
+    <a class="auth-back" routerLink="/"
+      ><span aria-hidden="true">← </span>Back to the website</a
+    >
+  </section>
+} @else {
+<section class="admin-hero dark" aria-labelledby="page-heading">
+  <div class="container bar">
+    <div>
+      <p class="eyebrow">{{ page.eyebrow }}</p>
+      <h1 id="page-heading">{{ page.heading }}</h1>
+    </div>
+      <div class="who">
+        <span>Signed in as {{ email() }}</span>
+        <button type="button" class="ghost" (click)="signOut()">Sign out</button>
+      </div>
+  </div>
+</section>
+
+<div class="container admin">
+  @if (notice()) {
+    <p class="notice" role="status">{{ notice() }}</p>
+  }
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  @switch (view()) {
+    @case ("list") {
+      <div class="list-head">
+        <div>
+          <h2>Posts</h2>
+          <p class="muted">
+            {{ posts().length }} in total
+            @if (drafts()) {
+              · {{ drafts() }} draft{{ drafts() === 1 ? "" : "s" }}
+            }
+          </p>
+        </div>
+        <button type="button" class="primary-btn" (click)="create()">
+          New post
+        </button>
+      </div>
+      @if (posts().length) {
+        <ul class="post-list">
+          @for (post of posts(); track post.id) {
+            <li>
+              <div>
+                <p class="row-meta">
+                  <span class="tag" [class.live]="post.published">{{
+                    post.published ? "Published" : "Draft"
+                  }}</span>
+                  <span>{{
+                    post.kind === "announcement" ? "Announcement" : "News"
+                  }}</span>
+                  <span>{{
+                    date(post.published_at || post.updated_at)
+                  }}</span>
+                </p>
+                <h3>{{ post.title }}</h3>
+              </div>
+              <div class="row-actions">
+                @if (post.published) {
+                  <a
+                    class="secondary-btn"
+                    routerLink="/news/post"
+                    [queryParams]="{ slug: post.slug }"
+                    >View</a
+                  >
+                }
+                <button type="button" class="secondary-btn" (click)="edit(post)">
+                  Edit<span class="sr-only"> {{ post.title }}</span>
+                </button>
+              </div>
+            </li>
+          }
+        </ul>
+      } @else {
+        <div class="panel">
+          <p>No posts yet. Choose <strong>New post</strong> to write the first one.</p>
+        </div>
+      }
+    }
+
+    @case ("edit") {
+      <button type="button" class="link-btn" (click)="back()">
+        <span aria-hidden="true">← </span>All posts
+      </button>
+      <form class="panel editor" (ngSubmit)="save()">
+        <h2>{{ editing() ? "Edit post" : "New post" }}</h2>
+
+        <label for="post-title">Title</label>
+        <input
+          id="post-title"
+          name="title"
+          required
+          maxlength="200"
+          [(ngModel)]="draft.title"
+          (ngModelChange)="titleChanged()"
+        />
+
+        <div class="two">
+          <div>
+            <label for="post-kind">Type</label>
+            <select id="post-kind" name="kind" [(ngModel)]="draft.kind">
+              <option value="news">News</option>
+              <option value="announcement">Announcement</option>
+            </select>
+          </div>
+          <div>
+            <label for="post-slug">Web address</label>
+            <input
+              id="post-slug"
+              name="slug"
+              maxlength="80"
+              aria-describedby="slug-help"
+              [(ngModel)]="draft.slug"
+              (blur)="slugChanged()"
+            />
+            <p id="slug-help" class="help">
+              /news/post?slug={{ draft.slug || "…" }}
+            </p>
+          </div>
+        </div>
+
+        <label for="post-summary">Short summary</label>
+        <textarea
+          id="post-summary"
+          name="summary"
+          rows="2"
+          maxlength="400"
+          aria-describedby="summary-help"
+          [(ngModel)]="draft.summary"
+        ></textarea>
+        <p id="summary-help" class="help">
+          Shown on the news cards. One or two sentences.
+        </p>
+
+        <div class="body-head">
+          <label for="post-body">Article</label>
+          <button
+            type="button"
+            class="link-btn"
+            [attr.aria-pressed]="preview()"
+            (click)="preview.set(!preview())"
+          >
+            {{ preview() ? "Back to editing" : "Preview" }}
+          </button>
+        </div>
+        @if (preview()) {
+          <div class="preview"><post-body [body]="draft.body" /></div>
+        } @else {
+          <textarea
+            id="post-body"
+            name="body"
+            rows="14"
+            maxlength="50000"
+            aria-describedby="body-help"
+            [(ngModel)]="draft.body"
+          ></textarea>
+        }
+        <p id="body-help" class="help">
+          Leave a blank line between paragraphs. Start a line with
+          <code>## </code> for a heading or <code>- </code> for a list item.
+          Links: <code>[link text](https://example.com)</code>.
+        </p>
+
+        <fieldset>
+          <legend>Picture (optional)</legend>
+          @if (draft.cover_url) {
+            <img class="thumb" [src]="draft.cover_url" alt="" />
+            <button
+              type="button"
+              class="link-btn"
+              (click)="draft.cover_url = null; draft.cover_alt = ''"
+            >
+              Remove picture
+            </button>
+          }
+          <label for="post-image">Upload a JPG, PNG or WebP up to 5 MB</label>
+          <input
+            id="post-image"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            (change)="upload($event)"
+          />
+          @if (draft.cover_url) {
+            <label for="post-alt">Describe the picture</label>
+            <input
+              id="post-alt"
+              name="cover_alt"
+              maxlength="200"
+              [(ngModel)]="draft.cover_alt"
+            />
+          }
+        </fieldset>
+
+        <div class="actions">
+          @if (draft.published) {
+            <button class="primary-btn" type="submit" [disabled]="busy()">
+              Save changes
+            </button>
+            <button
+              class="secondary-btn"
+              type="button"
+              [disabled]="busy()"
+              (click)="save(false)"
+            >
+              Unpublish
+            </button>
+          } @else {
+            <button
+              class="primary-btn"
+              type="button"
+              [disabled]="busy()"
+              (click)="save(true)"
+            >
+              Publish
+            </button>
+            <button class="secondary-btn" type="submit" [disabled]="busy()">
+              Save draft
+            </button>
+          }
+          @if (editing()) {
+            @if (confirmDelete()) {
+              <span class="confirm">
+                Delete this post for good?
+                <button
+                  type="button"
+                  class="danger-btn"
+                  [disabled]="busy()"
+                  (click)="remove()"
+                >
+                  Yes, delete
+                </button>
+                <button
+                  type="button"
+                  class="link-btn"
+                  (click)="confirmDelete.set(false)"
+                >
+                  Keep it
+                </button>
+              </span>
+            } @else {
+              <button
+                type="button"
+                class="link-btn danger"
+                (click)="confirmDelete.set(true)"
+              >
+                Delete
+              </button>
+            }
+          }
+        </div>
+      </form>
+    }
+  }
+</div>
+}

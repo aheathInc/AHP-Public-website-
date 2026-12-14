@@ -28,12 +28,6 @@
   color: var(--ink-soft);
   margin: 0;
 }
-.readiness {
-  font-size: 14px;
-  color: var(--ink-mute);
-  margin-top: 22px;
-  max-width: 850px;
-}
 .patient-intro {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -43,17 +37,18 @@
 .patient-intro figure {
   margin: 0;
   position: relative;
+  overflow: hidden;
+  border-radius: 7px;
 }
 .patient-intro img {
   width: 100%;
   aspect-ratio: 1.28;
   object-fit: cover;
   border-radius: 7px;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.patient-intro figcaption {
-  font-size: 13px;
-  color: var(--ink-mute);
-  margin-top: 10px;
+.patient-intro figure:hover img {
+  transform: scale(1.04);
 }
 .patient-intro p:not(.eyebrow) {
   color: var(--ink-soft);
@@ -81,4 +76,7 @@
   .service-grid h3 {
     font-size: 19px;
   }
+}
+.patient-intro .text-link {
+  margin-top: 8px;
 }

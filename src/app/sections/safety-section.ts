@@ -1,26 +1,31 @@
-import { Component } from "@angular/core";
-import { SAFETY, COPY } from "../content/site-content";
+import { Component, input } from "@angular/core";
+import { SAFETY } from "../content/site-content";
+import { Reveal } from "../reveal";
 @Component({
   selector: "safety-section",
   standalone: true,
+  imports: [Reveal],
   template: `<section
     id="safety"
     class="container section"
     aria-labelledby="safety-heading"
   >
-    <p class="eyebrow">Privacy and safety</p>
-    <h2 id="safety-heading">
-      Clear about what A-HEALTH is, and what it is not.
-    </h2>
+    @if (intro()) {
+      <p class="eyebrow" reveal>Privacy and safety</p>
+      <h2 id="safety-heading" reveal [revealDelay]="60">
+        Clear about what A-HEALTH is, and what it is not.
+      </h2>
+    } @else {
+      <h2 id="safety-heading" class="sr-only">What to know</h2>
+    }
     <div class="safety-grid">
-      @for (item of items; track item.title) {
-        <article>
+      @for (item of items; track item.title; let i = $index) {
+        <article reveal [revealDelay]="i * 70">
           <h3>{{ item.title }}</h3>
           <p>{{ item.text }}</p>
         </article>
       }
     </div>
-    <p class="payment-note">{{ copy.paymentNotice }}</p>
   </section>`,
   styles: [
     `
@@ -49,11 +54,6 @@ import { SAFETY, COPY } from "../content/site-content";
         font-size: 15px;
         margin: 0;
       }
-      .payment-note {
-        font-size: 14px;
-        color: var(--ink-soft);
-        margin-top: 20px;
-      }
       @media (max-width: 899px) {
         .safety-grid {
           grid-template-columns: 1fr 1fr;
@@ -68,6 +68,6 @@ import { SAFETY, COPY } from "../content/site-content";
   ],
 })
 export class SafetySection {
+  readonly intro = input(true);
   readonly items = SAFETY;
-  readonly copy = COPY;
 }

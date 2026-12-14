@@ -1,57 +1,68 @@
-import { Component } from "@angular/core";
-import {
-  PLATFORM_AREAS,
-  COPY,
-  AVAILABILITY,
-  READINESS,
-  DOWNLOAD_NOTICE,
-  ASSETS,
-} from "../content/site-content";
+import { Component, input } from "@angular/core";
+import { RouterLink } from "@angular/router";
+import { PLATFORM_AREAS, COPY, ASSETS } from "../content/site-content";
+import { Reveal } from "../reveal";
+import { Parallax } from "../parallax";
 @Component({
-  selector: "patient-services",
+  selector: "platform-section",
   standalone: true,
+  imports: [Reveal],
   template: ` <section
       id="platform"
       class="container section"
       aria-labelledby="platform-heading"
     >
-      <p class="eyebrow">The platform</p>
-      <h2 id="platform-heading">
+      <p class="eyebrow" reveal>The platform</p>
+      <h2 id="platform-heading" reveal [revealDelay]="60">
         One connected journey, from first question to follow-up.
       </h2>
-      <p class="lead">
+      <p class="lead" reveal [revealDelay]="120">
         A-HEALTH connects patients, families and healthcare professionals across
         access to care, consultation, prescriptions, investigations, referrals
         and follow-up.
       </p>
       <div class="service-grid">
-        @for (tile of tiles; track tile.title) {
-          <article>
+        @for (tile of tiles; track tile.title; let i = $index) {
+          <article reveal [revealDelay]="i * 70">
             <h3>{{ tile.title }}</h3>
             <p>{{ tile.text }}</p>
           </article>
         }
       </div>
-      <p class="readiness">{{ readiness }} {{ availability }}</p>
-    </section>
-    <section
+    </section>`,
+  styleUrl: "./patient-services.css",
+})
+export class PlatformSection {
+  readonly tiles = PLATFORM_AREAS;
+}
+
+@Component({
+  selector: "patient-intro",
+  standalone: true,
+  imports: [Reveal, Parallax, RouterLink],
+  template: `<section
       id="p"
       class="container section patient-intro"
       aria-labelledby="patients-heading"
     >
-      <div>
+      <div reveal>
         <p class="eyebrow">For patients and families</p>
         <h2 id="patients-heading">
           Understand your care. Follow every next step.
         </h2>
-        <p class="lead" id="how">
-          {{ copy.patientLead }} Create your account, choose your care, and stay
+        <p>{{ copy.patientLead }} Create your account, choose your care, and stay
           connected: review appointments, prescriptions and next steps in the
           app.
         </p>
-        <p>{{ download }}</p>
+        @if (link()) {
+          <a class="text-link" routerLink="/patients"
+            >Explore care for patients and families<span aria-hidden="true">
+              →</span
+            ></a
+          >
+        }
       </div>
-      <figure>
+      <figure parallax [parallax]="0.06">
         <img
           [src]="assets + 'images/consultation.jpg'"
           width="1200"
@@ -60,18 +71,13 @@ import {
           loading="lazy"
           decoding="async"
         />
-        <figcaption>
-          Illustrative photograph, not an A-HEALTH clinician or facility.
-        </figcaption>
       </figure>
     </section>`,
   styleUrl: "./patient-services.css",
 })
-export class PatientServices {
-  readonly tiles = PLATFORM_AREAS;
+export class PatientIntro {
+  /** Show a link to the patients page (used on the home page). */
+  readonly link = input(false);
   readonly copy = COPY;
-  readonly availability = AVAILABILITY;
-  readonly readiness = READINESS;
-  readonly download = DOWNLOAD_NOTICE;
   readonly assets = ASSETS;
 }

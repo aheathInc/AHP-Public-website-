@@ -9,6 +9,29 @@
 .faq-item {
   border-top: 1px solid var(--line);
 }
+.faq-item .answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.faq-item .answer > div {
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0s 0.35s;
+}
+.faq-item .answer.open {
+  grid-template-rows: 1fr;
+}
+.faq-item .answer.open > div {
+  visibility: visible;
+  transition: visibility 0s;
+}
+.faq-item .symbol {
+  transition: transform 0.3s ease;
+}
+.faq-item .symbol.open {
+  transform: rotate(45deg);
+}
 .faq-item:last-of-type {
   border-bottom: 1px solid var(--line);
 }
@@ -50,4 +73,14 @@ article p {
     grid-template-columns: 1fr;
     gap: 24px;
   }
+}
+.faq-side {
+  margin-top: 0;
+}
+.faq-side-text {
+  color: var(--ink-soft);
+}
+.faq-side-text a {
+  color: var(--teal-text);
+  font-weight: 700;
 }

@@ -27,6 +27,10 @@
 .mission-vision .eyebrow {
   color: var(--on-dark-accent);
 }
+/* The light teal label is only 2.9:1 on the teal panel; white is 5:1. */
+.mission .eyebrow {
+  color: white;
+}
 .mission-vision p {
   font-size: 21px;
   line-height: 1.6;

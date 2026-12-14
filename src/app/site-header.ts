@@ -7,32 +7,40 @@ import {
   DestroyRef,
   inject,
 } from "@angular/core";
+import { NavigationEnd, Router, RouterLink, RouterLinkActive } from "@angular/router";
+import { filter } from "rxjs";
 import { ASSETS, NAV, STAFF_LOGIN } from "./content/site-content";
+
 @Component({
   selector: "site-header",
   standalone: true,
-  template: `<div class="utility dark">
-      <div class="container utility-inner">
-        <span>A platform by AFRONEOHEALTH</span>
-        <div class="utility-links">
-          <a href="#faq">FAQs</a><a [href]="staffLogin">Staff sign in</a>
-        </div>
-      </div>
-    </div>
-    <header class="floating-header">
+  imports: [RouterLink, RouterLinkActive],
+  template: `<header class="floating-header" [class.scrolled]="scrolled()">
+      <div class="scroll-progress" [style.transform]="'scaleX(' + progress() + ')'"></div>
       <div class="container header-inner">
-        <a class="brand" href="#main" aria-label="A-HEALTH homepage"
-          ><strong>A-HEALTH</strong
-          ><span
-            >An integrated digital healthcare platform by AFRONEOHEALTH</span
-          ></a
-        >
+        <a class="brand" routerLink="/" aria-label="A-HEALTH by AFRONEOHEALTH, home">
+          <img
+            [src]="assets + 'brand/horizontal_full_colour.svg'"
+            alt=""
+            width="170"
+            height="48"
+          />
+        </a>
         <nav class="desktop-nav" aria-label="Main navigation">
-          @for (item of nav; track item.href) {
-            <a [href]="item.href">{{ item.label }}</a>
+          @for (item of nav; track item.label) {
+            <a
+              [routerLink]="item.href"
+              [fragment]="item.fragment"
+              [routerLinkActive]="item.fragment ? '' : 'active'"
+              [ariaCurrentWhenActive]="item.fragment ? undefined : 'page'"
+              >{{ item.label }}</a
+            >
           }
-          <a class="start-link" href="#start">Start here</a>
         </nav>
+        <div class="header-actions">
+          <a class="staff" [href]="staffLogin">Staff sign in</a>
+          <a class="start-link" routerLink="/" fragment="start">Start here</a>
+        </div>
         <button
           #trigger
           class="menu-trigger"
@@ -65,7 +73,7 @@ import { ASSETS, NAV, STAFF_LOGIN } from "./content/site-content";
       (keydown)="trapFocus($event)"
     >
       <div class="menu-heading">
-        <h2 id="menu-title">Navigation</h2>
+        <h2 id="menu-title">Menu</h2>
         <button
           type="button"
           (click)="closeMenu()"
@@ -86,9 +94,31 @@ import { ASSETS, NAV, STAFF_LOGIN } from "./content/site-content";
         </button>
       </div>
       <nav aria-label="Mobile navigation">
-        @for (item of nav; track item.href) {
-          <a [href]="item.href" (click)="closeMenu()">{{ item.label }}</a>
+        <a
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          ariaCurrentWhenActive="page"
+          (click)="closeMenu()"
+          >Home</a
+        >
+        @for (item of nav; track item.label) {
+          <a
+            [routerLink]="item.href"
+            [fragment]="item.fragment"
+            [routerLinkActive]="item.fragment ? '' : 'active'"
+            [ariaCurrentWhenActive]="item.fragment ? undefined : 'page'"
+            (click)="closeMenu()"
+            >{{ item.label }}</a
+          >
         }
+        <a
+          class="menu-start"
+          routerLink="/"
+          fragment="start"
+          (click)="closeMenu()"
+          >Start here</a
+        >
         <a class="staff-link" [href]="staffLogin" (click)="closeMenu()"
           >Staff sign in</a
         >
@@ -101,10 +131,14 @@ export class SiteHeader {
   readonly staffLogin = STAFF_LOGIN;
   readonly assets = ASSETS;
   readonly open = signal(false);
+  readonly scrolled = signal(false);
+  readonly progress = signal(0);
   @ViewChild("dialog") private dialog!: ElementRef<HTMLDialogElement>;
   @ViewChild("trigger") private trigger!: ElementRef<HTMLButtonElement>;
   private previousOverflow = "";
   private destroy = inject(DestroyRef);
+  private router = inject(Router);
+  private measure?: () => void;
   constructor() {
     afterNextRender(() => {
       const media = matchMedia("(min-width: 900px)");
@@ -112,10 +146,29 @@ export class SiteHeader {
         if (media.matches) this.closeMenu();
       };
       media.addEventListener("change", resize);
+      const nav = this.router.events
+        .pipe(filter((e) => e instanceof NavigationEnd))
+        .subscribe(() => {
+          this.closeMenu();
+          requestAnimationFrame(() => this.measure?.());
+        });
+      this.destroy.onDestroy(() => nav.unsubscribe());
       this.destroy.onDestroy(() => {
         media.removeEventListener("change", resize);
         if (this.open()) document.body.style.overflow = this.previousOverflow;
       });
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const onScroll = () => {
+        this.scrolled.set(window.scrollY > 8);
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        this.progress.set(max > 0 ? Math.min(window.scrollY / max, 1) : 0);
+      };
+      onScroll();
+      this.measure = onScroll;
+      window.addEventListener("scroll", onScroll, { passive: true });
+      this.destroy.onDestroy(() =>
+        window.removeEventListener("scroll", onScroll),
+      );
     });
   }
   showMenu() {
